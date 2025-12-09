@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Adavanced programming project")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ba0792bb1bb57cf603b6f0d6b40ad6b0677eccb2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dee12f45cbf63de81f22e07bad44e9680d817fc8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Adavanced programming project")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Adavanced programming project")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
