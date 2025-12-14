@@ -18,23 +18,37 @@ namespace Adavanced_programming_project.Services
         }
         public void AddCategory (string name)
         {
-            if (string.IsNullOrWhiteSpace(name) || !isVallidName(name))
-            {
-                throw new InvalidCategoryNameException();
-            }
-            var category = new Category(name);
-
-            _categoryRepo.Add(category);
-        }
-        public void UpdateCategory(Guid id, string name)
-        {
-            if (string.IsNullOrWhiteSpace(name) || !isVallidName(name))
+            if (string.IsNullOrWhiteSpace(name) || !IsVallidName(name))
             {
                 throw new InvalidCategoryNameException();
             }
             var categories = GetAll();
-            var category = categories.FirstOrDefault(c =>  c.Id == id);
-            
+            if (categories.Any(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new CategoryAlreadyExistsException();
+            }
+
+            var category = new Category(name);
+            _categoryRepo.Add(category);
+        }
+        public void UpdateCategory(Guid id, string name)
+        {
+            if (string.IsNullOrWhiteSpace(name) || !IsVallidName(name))
+            {
+                throw new InvalidCategoryNameException();
+            }
+            var categories = GetAll();
+            var category = categories.FirstOrDefault(c => c.Id == id);
+            if (category == null)
+            {
+                throw new Exception("Category not found");
+            }
+            if (categories.Any(c => c.Id != id && c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new CategoryAlreadyExistsException();
+            }
+            category.Name = name;
+            _categoryRepo.Update(category);
         }
         public void DeleteCategory(Guid id)
         {
@@ -44,7 +58,7 @@ namespace Adavanced_programming_project.Services
         {
             return _categoryRepo.GetAll();
         }
-        private bool isVallidName(string name)
+        private bool IsVallidName(string name)
         {
             return Regex.IsMatch(name, @"^[^0-9]\w*$");
         }
