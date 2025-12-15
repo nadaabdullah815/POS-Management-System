@@ -1,3 +1,5 @@
+using Adavanced_programming_project.Views;
+
 namespace Adavanced_programming_project
 {
     internal static class Program
@@ -11,7 +13,7 @@ namespace Adavanced_programming_project
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new Login_Form());
         }
     }
 }
