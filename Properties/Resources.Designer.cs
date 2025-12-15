@@ -59,15 +59,5 @@ namespace Adavanced_programming_project.Properties {
                 resourceCulture = value;
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap ChatGPT_Image_Dec_15__2025__01_46_44_PM {
-            get {
-                object obj = ResourceManager.GetObject("ChatGPT Image Dec 15, 2025, 01_46_44 PM", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
     }
 }
