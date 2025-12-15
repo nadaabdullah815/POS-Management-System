@@ -10,10 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
-    <Folder Include="Data\" />
-    <Folder Include="Repositories\" />
-=======
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -30,7 +26,6 @@
 
   <ItemGroup>
     <Folder Include="Resources\" />
->>>>>>> 82c429e7dba89c3b7d9341c370347f79e5f2366a
   </ItemGroup>
 
 </Project>
