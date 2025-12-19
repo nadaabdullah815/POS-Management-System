@@ -20,6 +20,5 @@ namespace Adavanced_programming_project.Models
         {
             HashPassword = HashHelper.ComputeSha256(password);
         }
-
     }
 }

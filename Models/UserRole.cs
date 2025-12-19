@@ -8,7 +8,6 @@ namespace Adavanced_programming_project.Models
 {
     public enum UserRole
     {
-        Admin,
         Manager,
         Cashier
     }

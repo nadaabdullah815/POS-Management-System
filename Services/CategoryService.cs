@@ -1,4 +1,5 @@
 ﻿using Adavanced_programming_project.Exceptions;
+using Adavanced_programming_project.Helpers;
 using Adavanced_programming_project.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -12,17 +13,21 @@ namespace Adavanced_programming_project.Services
     internal class CategoryService
     {
         private readonly IRepository<Category> _categoryRepo;
+        private ProductService _productService;
         public CategoryService(IRepository<Category> categoryRepo)
         {
             _categoryRepo = categoryRepo;
         }
+        //for Delete Method
+        public void SetProductService(ProductService productService)
+        {
+            _productService = productService;
+        }
         public void AddCategory (string name)
         {
-            if (string.IsNullOrWhiteSpace(name) || !IsVallidName(name))
-            {
-                throw new InvalidCategoryNameException();
-            }
+            ValidationHelper.ValidateCategoryName(name);
             var categories = GetAll();
+
             if (categories.Any(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new CategoryAlreadyExistsException();
@@ -33,12 +38,10 @@ namespace Adavanced_programming_project.Services
         }
         public void UpdateCategory(Guid id, string name)
         {
-            if (string.IsNullOrWhiteSpace(name) || !IsVallidName(name))
-            {
-                throw new InvalidCategoryNameException();
-            }
+            ValidationHelper.ValidateCategoryName(name);
             var categories = GetAll();
             var category = categories.FirstOrDefault(c => c.Id == id);
+
             if (category == null)
             {
                 throw new Exception("Category not found");
@@ -52,15 +55,16 @@ namespace Adavanced_programming_project.Services
         }
         public void DeleteCategory(Guid id)
         {
+            var products = _productService.GetAll().Where(p => p.CategoryId == id).ToList();
+            foreach (var product in products)
+            {
+                _productService.DeleteProduct(product.Id);
+            }
             _categoryRepo.Delete(id);
         }
         public List<Category> GetAll()
         {
             return _categoryRepo.GetAll();
-        }
-        private bool IsVallidName(string name)
-        {
-            return Regex.IsMatch(name, @"^[^0-9]\w*$");
         }
     }
 }
