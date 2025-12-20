@@ -9,7 +9,7 @@ namespace Adavanced_programming_project.Helpers
 {
     public static class HashHelper
     {
-        public static string ComputeSha256(string input)
+        public static string HashPassword(string input)
         {
             using var sha = SHA256.Create();
             var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(input));

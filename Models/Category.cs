@@ -1,12 +1,8 @@
 public class Category
 {
-    public Guid Id { get; } = Guid.NewGuid();
+    public Guid Id { get; private set; }
     public string Name { get; set; }
-    public List<Product> Products { get; set; }
-    public Category()
-    {
-        Products = new List<Product>();
-    }
+    public Category() { }
     public Category(string name)
     {
         Id = Guid.NewGuid();

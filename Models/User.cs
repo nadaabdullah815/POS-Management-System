@@ -10,15 +10,22 @@ namespace Adavanced_programming_project.Models
 {
     public class User
     {
-        public Guid Id { get; }= Guid.NewGuid();
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string HashPassword { get; set; }
+        public Guid Id { get; private set; }
+        public string UserName { get; set; }
+        // password private set to make it cannot edit out of class
+        public string HashPassword { get; private set; }
         public UserRole Role { get; private set; }
         public User() { }
+        public User(string userName, string password, UserRole role)
+        {
+            Id = Guid.NewGuid();
+            UserName = userName;
+            SetPassword(password);
+            Role = role;
+        }
         public void SetPassword(string password)
         {
-            HashPassword = HashHelper.ComputeSha256(password);
+            HashPassword = HashHelper.HashPassword(password);
         }
     }
 }

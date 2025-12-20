@@ -10,7 +10,20 @@ namespace Adavanced_programming_project.Repositories
 {
     public class FileCategoryRepository : IRepository<Category>
     {
-        private readonly string _filePath = @"Data\categories.json";
+        private readonly string _filePath;
+        //ReadMe : FileRepositories 1
+        public FileCategoryRepository()
+        {
+            _filePath = Path.Combine("Data", "categories.json");
+            if (!Directory.Exists("Data"))
+            {
+                Directory.CreateDirectory("Data");
+            }
+            if (!File.Exists(_filePath))
+            {
+                File.WriteAllText(_filePath, "[]");
+            }
+        }
         public void Add(Category item)
         {
             var categories = GetAll();
@@ -20,6 +33,7 @@ namespace Adavanced_programming_project.Repositories
         public void Delete(Guid id)
         {
             var categories = GetAll();
+            //ReadMe : FileRepositories : Delete Method
             categories.RemoveAll(c => c.Id == id);
             SaveAll(categories);
         }
@@ -47,17 +61,15 @@ namespace Adavanced_programming_project.Repositories
         }
         public List<Category> GetAll()
         {
-            if (!File.Exists(_filePath))
-            {
-                return new List<Category>();
-            }
             using var reader = new StreamReader(_filePath);
             var json = reader.ReadToEnd();
+            // ReadMe : FileRepositories : GetAll Method 1
             if (string.IsNullOrWhiteSpace(json))
             {
                 return new List<Category>();
             }
-            return JsonSerializer.Deserialize<List<Category>>(json);
+            // ReadMe : FileRepositories : GetAll Method 2
+            return JsonSerializer.Deserialize<List<Category>>(json) ?? new List<Category>();
         }
         public void SaveAll(List<Category> categories) 
         {

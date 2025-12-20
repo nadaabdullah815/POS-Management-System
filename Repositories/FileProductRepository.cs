@@ -10,20 +10,32 @@ namespace Adavanced_programming_project.Repositories
 {
     internal class FileProductRepository : IRepository<Product>
     {
-        private readonly string _filePath = @"Data\products.json";
-        public List<Product> GetAll()
+        private readonly string _filePath;
+        //ReadMe : FileRepositories 1
+        public FileProductRepository()
         {
+            _filePath = Path.Combine("Data", "products.json");
+
+            if (!Directory.Exists("Data"))
+            {
+                Directory.CreateDirectory("Data");
+            }
             if (!File.Exists(_filePath))
             {
-                return new List<Product>();
+                File.WriteAllText(_filePath, "[]");
             }
+        }
+        public List<Product> GetAll()
+        {
             using var reader = new StreamReader(_filePath);
             var json = reader.ReadToEnd();
+            // ReadMe : FileRepositories : GetAll Method 1
             if (string.IsNullOrWhiteSpace(json))
             {
                 return new List<Product>();
             }
-            return JsonSerializer.Deserialize<List<Product>>(json);
+            // ReadMe : FileRepositories : GetAll Method 2
+            return JsonSerializer.Deserialize<List<Product>>(json) ?? new List<Product>();
         }
         public void SaveAll(List<Product> products)
         {

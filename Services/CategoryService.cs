@@ -18,7 +18,10 @@ namespace Adavanced_programming_project.Services
         {
             _categoryRepo = categoryRepo;
         }
-        //for Delete Method
+        /*
+         * for Delete Method
+         * because I want to delete the products that belongs to the category
+         */
         public void SetProductService(ProductService productService)
         {
             _productService = productService;
