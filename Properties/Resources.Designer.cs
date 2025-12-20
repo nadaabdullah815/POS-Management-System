@@ -63,9 +63,9 @@ namespace Adavanced_programming_project.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ChatGPT_Image_Dec_15__2025__01_46_44_PM {
+        internal static System.Drawing.Bitmap letter_nm_or_mn_logo_vector {
             get {
-                object obj = ResourceManager.GetObject("ChatGPT Image Dec 15, 2025, 01_46_44 PM", resourceCulture);
+                object obj = ResourceManager.GetObject("letter-nm-or-mn-logo-vector", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
