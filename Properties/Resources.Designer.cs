@@ -59,5 +59,15 @@ namespace Adavanced_programming_project.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap letter_nm_or_mn_logo_vector {
+            get {
+                object obj = ResourceManager.GetObject("letter-nm-or-mn-logo-vector", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
