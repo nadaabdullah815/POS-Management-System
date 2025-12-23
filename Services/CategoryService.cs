@@ -39,9 +39,9 @@ namespace Adavanced_programming_project.Services
             var category = new Category(name);
             _categoryRepo.Add(category);
         }
-        public void UpdateCategory(Guid id, string name)
+        public void UpdateCategory(Guid id, string newName)
         {
-            ValidationHelper.ValidateCategoryName(name);
+            ValidationHelper.ValidateCategoryName(newName);
             var categories = GetAll();
             var category = categories.FirstOrDefault(c => c.Id == id);
 
@@ -49,11 +49,11 @@ namespace Adavanced_programming_project.Services
             {
                 throw new Exception("Category not found");
             }
-            if (categories.Any(c => c.Id != id && c.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            if (categories.Any(c => c.Id != id && c.Name.Equals(newName, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new CategoryAlreadyExistsException();
             }
-            category.Name = name;
+            category.Name = newName;
             _categoryRepo.Update(category);
         }
         public void DeleteCategory(Guid id)
