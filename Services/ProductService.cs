@@ -60,13 +60,13 @@ namespace Adavanced_programming_project.Services
             product.Quantity = quantity;
             product.CategoryId = categoryId;
 
-            _productRepo.Add(product);
+            _productRepo.Update(product);
         }
         public void DeleteProduct(Guid id)
         {
             _productRepo.Delete(id);
         }
-        public Product GetById(Guid id)
+        public Product? GetById(Guid id)
         {
             return _productRepo.GetAll().FirstOrDefault(p => p.Id == id);
         }
