@@ -1,4 +1,7 @@
-﻿using Adavanced_programming_project.Models;
+﻿using Adavanced_programming_project.Exceptions;
+using Adavanced_programming_project.Interfaces;
+using Adavanced_programming_project.Mappers;
+using Adavanced_programming_project.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,9 +11,9 @@ namespace Adavanced_programming_project.Services
 {
     public class InvoiceService
     {
-        private readonly IInvoiceRepository _invoiceRepository;
+        private readonly IRepository<Invoice> _invoiceRepository;
 
-        public InvoiceService(IInvoiceRepository invoiceRepository)
+        public InvoiceService(IRepository<Invoice> invoiceRepository)
         {
             _invoiceRepository = invoiceRepository;
         }
@@ -36,7 +39,7 @@ namespace Adavanced_programming_project.Services
             sb.AppendLine("            INVOICE");
             sb.AppendLine("====================================");
             sb.AppendLine($"Invoice ID     : {invoice.Id}");
-            sb.AppendLine($"Customer Name  : {invoice.CustomerName}"
+            sb.AppendLine($"Customer Name  : {invoice.CustomerName}");
             sb.AppendLine($"Date           : {invoice.CreatedAt}");
             sb.AppendLine("------------------------------------");
             sb.AppendLine("Items:");
@@ -44,7 +47,7 @@ namespace Adavanced_programming_project.Services
 
             foreach (var item in invoice.Items)
             {
-                sb.AppendLine($"{item.ProductName}  x{item.Quantity}  = {item.Total:C2}");
+                sb.AppendLine($"{item.ProductName}  x{item.Quantity}  = {item.TotalPrice:C2}");
             }
 
             sb.AppendLine("------------------------------------");

@@ -13,10 +13,19 @@ namespace Adavanced_programming_project.Models
         public string CustomerName { get; private set; }
         public DateTime CreatedAt { get; private set; }
         public List<InvoiceItem> Items { get; set; }
-        public decimal TotalAmount => Items.Sum(i => i.Total);
-        public Invoice()
+        //public decimal TotalAmount => Items.Sum(i => i.TotalPrice);
+        public decimal TotalAmount
         {
-            Id = Guid.NewGuid();
+            get
+            {
+                return Items.Sum(i => i.TotalPrice);
+            }
+            set;
+        }
+        public Invoice() { }
+        public Invoice(Guid orderId)
+        {
+            Id = orderId;
             CreatedAt = DateTime.Now;
             Items = new List<InvoiceItem>();
         }
@@ -24,5 +33,6 @@ namespace Adavanced_programming_project.Models
         {
             CustomerName = customerName;
         }
+
     }
 }
