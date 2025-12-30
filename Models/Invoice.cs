@@ -14,7 +14,7 @@ namespace Adavanced_programming_project.Models
         public DateTime CreatedAt { get; private set; }
         public List<InvoiceItem> Items { get; set; }
         public decimal TotalAmount => Items.Sum(i => i.Total);
-        public Invoice
+        public Invoice()
         {
             Id = Guid.NewGuid();
             CreatedAt = DateTime.Now;
