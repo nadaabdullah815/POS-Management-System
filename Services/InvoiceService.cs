@@ -11,11 +11,11 @@ namespace Adavanced_programming_project.Services
 {
     public class InvoiceService
     {
-        private readonly IRepository<Invoice> _invoiceRepository;
+        private readonly IRepository<Invoice> _invoiceRepo;
 
-        public InvoiceService(IRepository<Invoice> invoiceRepository)
+        public InvoiceService(IRepository<Invoice> invoiceRepo)
         {
-            _invoiceRepository = invoiceRepository;
+            _invoiceRepo = invoiceRepo;
         }
 
         public Invoice CreateInvoice(Order order)
@@ -26,7 +26,7 @@ namespace Adavanced_programming_project.Services
             //use Mapper to convert an into an invoice
             var invoice = OrderInvoiceMapper.MapToInvoice(order);
 
-            _invoiceRepository.Add(invoice);
+            _invoiceRepo.Add(invoice);
 
             return invoice;
         }
@@ -59,7 +59,7 @@ namespace Adavanced_programming_project.Services
 
         public List<Invoice> GetAllInvoices()
         {
-            return _invoiceRepository.GetAll();
+            return _invoiceRepo.GetAll();
         }
     }
 }
