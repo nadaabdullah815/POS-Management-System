@@ -9,7 +9,7 @@ namespace Adavanced_programming_project.Models
     public sealed class Invoice
     {
         public Guid Id { get; private set; }
-        public Guid CashierId { get; set; }
+        public Guid UserId { get; set; }
         public string CustomerName { get; private set; }
         public DateTime CreatedAt { get; private set; }
         public List<InvoiceItem> Items { get; set; }
