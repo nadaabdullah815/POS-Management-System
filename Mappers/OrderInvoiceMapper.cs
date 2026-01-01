@@ -14,7 +14,7 @@ namespace Adavanced_programming_project.Mappers
                 .Select(MapToInvoiceItem)
                 .ToList();
 
-            invoice.TotalAmount = invoice.Items.Sum(i => i.TotalPrice);
+            invoice.TotalPrice = invoice.Items.Sum(i => i.TotalPrice);
 
             return invoice;
         }

@@ -51,7 +51,7 @@ namespace Adavanced_programming_project.Services
             }
 
             sb.AppendLine("------------------------------------");
-            sb.AppendLine($"TOTAL: {invoice.TotalAmount:C2}");
+            sb.AppendLine($"TOTAL: {invoice.TotalPrice:C2}");
             sb.AppendLine("====================================");
 
             return sb.ToString();
