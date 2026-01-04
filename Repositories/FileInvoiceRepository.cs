@@ -1,4 +1,5 @@
-﻿using Adavanced_programming_project.Interfaces;
+﻿using Adavanced_programming_project.Exceptions;
+using Adavanced_programming_project.Interfaces;
 using Adavanced_programming_project.Models;
 using System;
 using System.Collections.Generic;
@@ -48,18 +49,13 @@ namespace Adavanced_programming_project.Repositories
 
         public Invoice GetById(Guid id)
         {
-            return GetAll().Find(inv => inv.Id == id);
+            var invoices = GetAll();
+            return invoices.FirstOrDefault(inv => inv.Id == id);
         }
 
         public void Update(Invoice invoice)
         {
-            var invoices = GetAll();
-            var index = invoices.FindIndex(inv => inv.Id == invoice.Id);
-            if (index != -1)
-            {
-                invoices[index] = invoice;
-                SaveAll(invoices);
-            }
+            throw new InvoiceNotFoundException();
         }
 
 

@@ -9,29 +9,31 @@ namespace Adavanced_programming_project.Models
     public sealed class Invoice
     {
         public Guid Id { get; private set; }
-        public Guid CashierId { get; set; }
+        public Guid UserId { get; private set; }
         public string CustomerName { get; private set; }
         public DateTime CreatedAt { get; private set; }
-        public List<InvoiceItem> Items { get; set; }
-        //public decimal TotalAmount => Items.Sum(i => i.TotalPrice);
-        public decimal TotalPrice
+        public IReadOnlyList<InvoiceItem> Items => _items;
+        private readonly List<InvoiceItem> _items;
+
+        public decimal TotalPrice => Items.Sum(i => i.TotalPrice);
+
+        public void AddItem(InvoiceItem item)
         {
-            get
-            {
-                return Items.Sum(i => i.TotalPrice);
-            }
-            set;
+            _items.Add(item);
         }
-        public Invoice() { }
-        public Invoice(Guid orderId)
+
+
+        public Invoice (Guid orderId, string customerName)
         {
             Id = orderId;
-            CreatedAt = DateTime.Now;
-            Items = new List<InvoiceItem>();
-        }
-        public Invoice(string customerName) : this()
-        {
             CustomerName = customerName;
+            CreatedAt = DateTime.Now;
+            _items = new List<InvoiceItem> ();
+        }
+        
+        public Invoice()
+        {
+            _items = new List<InvoiceItem>();
         }
 
     }
