@@ -66,15 +66,16 @@ namespace Adavanced_programming_project.Repositories
             var users = GetAll();
             return users.Find(u => u.UserName == name);
         }
-        /*
-         * Updating users is not supported,
-         * but we put the method because the class implements IRepository interface
-         * therefore, all its methods are implemented
-         * and we won't create a new interface.
-         */
-        public void Update(User user)
+        public void Update(User newUser)
         {
-            throw new NotSupportedException("Updating users is not supported.");
+            var users = GetAll();
+            var index = users.FindIndex(u => u.Id == newUser.Id);
+            if (index == -1)
+            {
+                throw new Exception("User not found");
+            }
+            users[index] = newUser;
+            SaveAll(users);
         }
     }
 }

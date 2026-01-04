@@ -51,6 +51,27 @@ namespace Adavanced_programming_project.Services
             var cashier = new User(username, password, UserRole.Cashier);
             _userRepo.Add(cashier);
         }
+        public void UpdateCashier(Guid id, string newUsername, string newPassword)
+        {
+            if (String.IsNullOrWhiteSpace(newUsername))
+            {
+                throw new Exception("Username is required");
+            }
+            var users = _userRepo.GetAll();
+            var user = users.FirstOrDefault(u => u.Id == id);
+            if (user == null)
+            {
+                throw new Exception("User not found");
+            }
+            if (users.Any(u => u.Id != id && u.UserName == newUsername))
+            {
+                throw new Exception("Username already exists");
+            }
+            user.UserName = newUsername;
+            user.SetPassword(newPassword);
+
+            _userRepo.Update(user);
+        }
         public void DeleteCashier(Guid id)
         {
             //get user to check conditions
