@@ -41,7 +41,7 @@ namespace Adavanced_programming_project.Services
             {
                 ProductId = product.Id,
                 ProductName = product.Name,
-                UnitPrice = product.Price,
+                UnitPrice = product.SalePrice,
                 Quantity = 1
             });
             UpdateTotal();
