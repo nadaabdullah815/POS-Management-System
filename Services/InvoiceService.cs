@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
+
 namespace Adavanced_programming_project.Services
 {
     public class InvoiceService
@@ -60,6 +61,16 @@ namespace Adavanced_programming_project.Services
         public List<Invoice> GetAllInvoices()
         {
             return _invoiceRepo.GetAll();
+        }
+
+        public Invoice GetInvoiceById(Guid invoiceId)
+        {
+            var invoice = _invoiceRepo.GetById(invoiceId);
+
+            if (invoice == null)
+                throw new InvoiceNotFoundException();
+
+            return invoice;
         }
     }
 }

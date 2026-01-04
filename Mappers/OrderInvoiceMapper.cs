@@ -8,13 +8,13 @@ namespace Adavanced_programming_project.Mappers
         // create a new invoice based on the request
         public static Invoice MapToInvoice(Order order)
         {
-            var invoice = new Invoice(order.Id);
+            var invoice = new Invoice(order.Id , order.CustomerName);
 
-            invoice.Items = order.Items
-                .Select(MapToInvoiceItem)
-                .ToList();
-
-            invoice.TotalPrice = invoice.Items.Sum(i => i.TotalPrice);
+            // Add each order item to the invoice
+            foreach (var orderItem in order.Items)
+            {
+                invoice.AddItem(MapToInvoiceItem(orderItem));
+            }
 
             return invoice;
         }
