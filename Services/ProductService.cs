@@ -18,31 +18,43 @@ namespace Adavanced_programming_project.Services
             _productRepo = productRepo;
             _categoryService = categoryService;
         }
-        public void AddProduct(string name, decimal price, string description, int quantity, Guid categoryId)
+        public void AddProduct(string name, decimal purchasePrice, decimal salePrice, string description, int quantity, Guid categoryId)
         {
             ValidationHelper.ValidateProductName(name);
-            ValidationHelper.ValidationProductPrice(price);
+            ValidationHelper.ValidationProductPrice(purchasePrice);
+            ValidationHelper.ValidationProductPrice(salePrice);
+
+            if (salePrice < purchasePrice)
+            {
+                throw new Exception("Sale price cannot be less than purchase price.");
+            }
             var category = _categoryService.GetAll().FirstOrDefault(c => c.Id == categoryId);
             
             var existingProducts = GetAll();
-            if (existingProducts.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && p.Price == price && p.Description == description && p.CategoryId == categoryId))
+            if (existingProducts.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && p.CategoryId == categoryId))
             {
                 throw new ProductAlreadyExistsException();
             }
             var product = new Product
             {
                 Name = name,
-                Price = price,
+                PurchasePrice = purchasePrice,
+                SalePrice = salePrice,
                 Description = description,
                 Quantity = quantity,
                 CategoryId = categoryId
             };
             _productRepo.Add(product);
         }
-        public void UpdateProduct(Guid id, string name, decimal price, string description, int quantity, Guid categoryId)
+        public void UpdateProduct(Guid id, string name, decimal purchasePrice, decimal salePrice, string description, int quantity, Guid categoryId)
         {
             ValidationHelper.ValidateProductName(name);
-            ValidationHelper.ValidationProductPrice(price);
+            ValidationHelper.ValidationProductPrice(purchasePrice);
+            ValidationHelper.ValidationProductPrice(salePrice);
+            if (salePrice < purchasePrice)
+            {
+                throw new Exception("Sale price cannot be less than purchase price.");
+            }
             var products = GetAll();
             var product = products.FirstOrDefault(p => p.Id == id);
             if (product == null)
@@ -50,12 +62,13 @@ namespace Adavanced_programming_project.Services
                 throw new Exception("Product not fouund");
             }
             var category = _categoryService.GetAll().FirstOrDefault(c => c.Id == categoryId);
-            if (products.Any(p => p.Id != id  && p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && p.Price == price && p.Description == description && p.CategoryId == categoryId))
+            if (products.Any(p => p.Id != id  && p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && p.CategoryId == categoryId))
             {
                 throw new ProductAlreadyExistsException();
             }
             product.Name = name;
-            product.Price = price;
+            product.PurchasePrice = purchasePrice;
+            product.SalePrice = salePrice;
             product.Description = description;
             product.Quantity = quantity;
             product.CategoryId = categoryId;
