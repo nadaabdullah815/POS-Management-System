@@ -12,15 +12,9 @@ namespace Adavanced_programming_project.Models
         public Guid UserId { get; private set; }
         public string CustomerName { get; private set; }
         public DateTime CreatedAt { get; private set; }
-        public IReadOnlyList<InvoiceItem> Items => _items;
-        private readonly List<InvoiceItem> _items;
+        public List<InvoiceItem> Items {  get; private set; }
 
         public decimal TotalPrice => Items.Sum(i => i.TotalPrice);
-
-        public void AddItem(InvoiceItem item)
-        {
-            _items.Add(item);
-        }
 
 
         public Invoice (Guid orderId, string customerName)
@@ -28,12 +22,12 @@ namespace Adavanced_programming_project.Models
             Id = orderId;
             CustomerName = customerName;
             CreatedAt = DateTime.Now;
-            _items = new List<InvoiceItem> ();
+            Items = new List<InvoiceItem> ();
         }
         
         public Invoice()
         {
-            _items = new List<InvoiceItem>();
+            Items = new List<InvoiceItem>();
         }
 
     }

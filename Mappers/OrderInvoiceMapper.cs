@@ -6,14 +6,14 @@ namespace Adavanced_programming_project.Mappers
     public class OrderInvoiceMapper
     {  
         // create a new invoice based on the request
-        public static Invoice MapToInvoice(Order order)
+        public static Invoice MapToInvoiceItem(Order order)
         {
             var invoice = new Invoice(order.Id , order.CustomerName);
 
             // Add each order item to the invoice
-            foreach (var orderItem in order.Items)
+         foreach (var orderItem in order.Items)
             {
-                invoice.AddItem(MapToInvoiceItem(orderItem));
+                var invoiceItem = MapToInvoiceItem(orderItem);
             }
 
             return invoice;
