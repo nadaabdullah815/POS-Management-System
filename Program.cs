@@ -1,3 +1,4 @@
+using Adavanced_programming_project.Factories;
 using Adavanced_programming_project.Views;
 
 namespace Adavanced_programming_project
@@ -13,7 +14,7 @@ namespace Adavanced_programming_project
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Home_Form());
+            Application.Run(new Login_Form());
         }
     }
 }

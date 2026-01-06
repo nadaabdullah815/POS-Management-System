@@ -11,10 +11,10 @@ namespace Adavanced_programming_project.Models
 {
     public class User
     {
-        public Guid Id { get; private set; }
+        public Guid Id { get; set; }
         public string UserName { get; set; }
         // password private set to make it cannot edit out of class
-        public string HashPassword { get; private set; }
+        public string HashPassword { get; set; }
         public UserRole Role { get; private set; }
         public User() { }
         public User(string userName, string password, UserRole role)

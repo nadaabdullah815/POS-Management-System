@@ -2,6 +2,7 @@
 using Adavanced_programming_project.Helpers;
 using Adavanced_programming_project.Interfaces;
 using Adavanced_programming_project.Models;
+using Adavanced_programming_project.Models.@enum;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,7 +77,7 @@ namespace Adavanced_programming_project.Services
         {
             //get user to check conditions
             var user = _userRepo.GetById(id);
-            if (user != null)
+            if (user == null)
                 throw new Exception("User not found.");
             if (user.Role == UserRole.Manager)
                 throw new Exception("Cannot delete manager");
