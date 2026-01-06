@@ -14,6 +14,7 @@ namespace Adavanced_programming_project.Mappers
          foreach (var orderItem in order.Items)
             {
                 var invoiceItem = MapToInvoiceItem(orderItem);
+                invoice.Items.Add(invoiceItem);
             }
 
             return invoice;
