@@ -1,4 +1,5 @@
 ﻿using Adavanced_programming_project.Models;
+using Adavanced_programming_project.Models.@enum;
 using Adavanced_programming_project.Repositories;
 using Adavanced_programming_project.Services;
 using System;
@@ -15,6 +16,8 @@ namespace Adavanced_programming_project.Factories
         private static ProductService _productService;
         private static UserService _userService;
         private static OrderService _orderService;
+        private static InvoiceService _invoiceService;
+        public static CheckoutService _checkoutService;
         public static CategoryService GetCategoryService()
         {
             if (_categoryService == null)
@@ -47,18 +50,37 @@ namespace Adavanced_programming_project.Factories
             }
             return _orderService;
         }
+        public static InvoiceService GetInvoiceService()
+        {
+            if (_invoiceService == null)
+            {
+                CreateServices();
+            }
+            return _invoiceService;
+        }
+        public static CheckoutService GetCheckoutService()
+        {
+            if (_checkoutService == null)
+            {
+                CreateServices();
+            }
+            return _checkoutService;
+        }
         private static void CreateServices()
         {
             //Repository
             var categoryRepo = new FileCategoryRepository();
             var productRepo = new FileProductRepository();
             var userRepo = new FileUserRepository();
+            var invoiceRepo = new FileInvoiceRepository();
 
             //Services
             _categoryService = new CategoryService(categoryRepo);
             _productService = new ProductService(productRepo, _categoryService);
             _userService = new UserService(userRepo);
             _orderService = new OrderService(_productService);
+            _invoiceService = new InvoiceService(invoiceRepo);
+            _checkoutService = new CheckoutService(_invoiceService);
 
             _categoryService.SetProductService(_productService);
             

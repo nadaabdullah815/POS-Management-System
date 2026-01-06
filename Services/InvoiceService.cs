@@ -25,7 +25,7 @@ namespace Adavanced_programming_project.Services
                 throw new TheOrderIsEmptyException();
 
             //use Mapper to convert an into an invoice
-            var invoice = OrderInvoiceMapper.MapToInvoice(order);
+            var invoice = OrderInvoiceMapper.MapToInvoiceItem(order);
 
             _invoiceRepo.Add(invoice);
 
