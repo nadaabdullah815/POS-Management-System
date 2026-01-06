@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Adavanced_programming_project.Models;
+using Adavanced_programming_project.Models.@enum;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,10 +14,29 @@ namespace Adavanced_programming_project.Views
 {
     public partial class Home_Form : Form
     {
+        private User _loggedUser;
         public Home_Form()
         {
             InitializeComponent();
         }
+        public Home_Form(User loggedUser)
+        {
+            InitializeComponent();
+            _loggedUser = loggedUser;
+            ApplyPermissions();
+        }
+        private void ApplyPermissions()
+        {
+            if (_loggedUser.Role == UserRole.Cashier)
+            {
+                btn_control.Enabled = false;
+            }
+            else if (_loggedUser.Role == UserRole.Manager)
+            {
+                btn_control.Enabled = true;
+            }
+        }
+
         public void LoadUserControl(UserControl uc)
         {
             panel_main.Controls.Clear();
