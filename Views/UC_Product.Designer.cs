@@ -48,8 +48,10 @@
             dgv_products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_products.Location = new Point(440, 188);
             dgv_products.Margin = new Padding(4);
+            dgv_products.MultiSelect = false;
             dgv_products.Name = "dgv_products";
             dgv_products.RowHeadersWidth = 51;
+            dgv_products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgv_products.Size = new Size(968, 754);
             dgv_products.TabIndex = 0;
             // 
