@@ -58,7 +58,7 @@
             panel1.Controls.Add(label2);
             panel1.Controls.Add(comboBox_categories);
             panel1.Location = new Point(4, 4);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
             panel1.Size = new Size(442, 958);
             panel1.TabIndex = 3;
@@ -68,7 +68,7 @@
             btn_save.BackColor = Color.DodgerBlue;
             btn_save.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_save.Location = new Point(-4, 576);
-            btn_save.Margin = new Padding(4, 4, 4, 4);
+            btn_save.Margin = new Padding(4);
             btn_save.Name = "btn_save";
             btn_save.Size = new Size(446, 65);
             btn_save.TabIndex = 9;
@@ -81,7 +81,7 @@
             btn_delete_cate.BackColor = Color.Gray;
             btn_delete_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_delete_cate.Location = new Point(-4, 504);
-            btn_delete_cate.Margin = new Padding(4, 4, 4, 4);
+            btn_delete_cate.Margin = new Padding(4);
             btn_delete_cate.Name = "btn_delete_cate";
             btn_delete_cate.Size = new Size(446, 65);
             btn_delete_cate.TabIndex = 8;
@@ -94,7 +94,7 @@
             btn_update_cate.BackColor = Color.Gray;
             btn_update_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_update_cate.Location = new Point(0, 431);
-            btn_update_cate.Margin = new Padding(4, 4, 4, 4);
+            btn_update_cate.Margin = new Padding(4);
             btn_update_cate.Name = "btn_update_cate";
             btn_update_cate.Size = new Size(442, 65);
             btn_update_cate.TabIndex = 7;
@@ -107,7 +107,7 @@
             btn_add_cate.BackColor = Color.Gray;
             btn_add_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_add_cate.Location = new Point(-4, 359);
-            btn_add_cate.Margin = new Padding(4, 4, 4, 4);
+            btn_add_cate.Margin = new Padding(4);
             btn_add_cate.Name = "btn_add_cate";
             btn_add_cate.Size = new Size(446, 65);
             btn_add_cate.TabIndex = 6;
@@ -118,7 +118,7 @@
             // txt_category_name
             // 
             txt_category_name.Location = new Point(0, 285);
-            txt_category_name.Margin = new Padding(4, 4, 4, 4);
+            txt_category_name.Margin = new Padding(4);
             txt_category_name.Name = "txt_category_name";
             txt_category_name.PlaceholderText = "Category name";
             txt_category_name.Size = new Size(438, 31);
@@ -161,7 +161,7 @@
             // 
             comboBox_categories.FormattingEnabled = true;
             comboBox_categories.Location = new Point(0, 188);
-            comboBox_categories.Margin = new Padding(4, 4, 4, 4);
+            comboBox_categories.Margin = new Padding(4);
             comboBox_categories.Name = "comboBox_categories";
             comboBox_categories.Size = new Size(438, 33);
             comboBox_categories.TabIndex = 1;
@@ -173,8 +173,9 @@
             dgv_categories.BackgroundColor = SystemColors.Control;
             dgv_categories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_categories.Location = new Point(450, 191);
-            dgv_categories.Margin = new Padding(4, 4, 4, 4);
+            dgv_categories.Margin = new Padding(4);
             dgv_categories.Name = "dgv_categories";
+            dgv_categories.ReadOnly = true;
             dgv_categories.RowHeadersWidth = 51;
             dgv_categories.Size = new Size(1072, 770);
             dgv_categories.TabIndex = 4;
@@ -199,7 +200,7 @@
             Controls.Add(label1);
             Controls.Add(dgv_categories);
             Controls.Add(panel1);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "UC_Management_Cate";
             Size = new Size(1526, 965);
             panel1.ResumeLayout(false);

@@ -31,6 +31,7 @@ namespace Adavanced_programming_project.Views
 
             dgv_categories.DataSource = null;
             dgv_categories.DataSource = categories;
+            dgv_categories.Columns["Id"].Visible = false;
         }
 
         private void LoadCategoriesCombo()
@@ -119,7 +120,7 @@ namespace Adavanced_programming_project.Views
             if (dgv_categories.CurrentRow?.DataBoundItem is Category category)
             {
                 var confirm = MessageBox.Show(
-                    $"Are you sure you want to delete '{category.Name}'?", "Confirm Delete",
+                    $"Are you sure you want to delete '{category.Name}' with all products ?", "Confirm Delete",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (confirm == DialogResult.Yes)
