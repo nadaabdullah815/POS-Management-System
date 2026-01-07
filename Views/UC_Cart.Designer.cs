@@ -38,6 +38,8 @@
             btn_remove = new Button();
             label4 = new Label();
             txt_total = new TextBox();
+            label5 = new Label();
+            txt_customer_name = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgv_order).BeginInit();
             SuspendLayout();
             // 
@@ -46,23 +48,22 @@
             dgv_order.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgv_order.BackgroundColor = SystemColors.Control;
             dgv_order.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv_order.Location = new Point(428, 195);
-            dgv_order.Margin = new Padding(4);
+            dgv_order.Enabled = false;
+            dgv_order.Location = new Point(342, 156);
             dgv_order.MultiSelect = false;
             dgv_order.Name = "dgv_order";
             dgv_order.RowHeadersWidth = 51;
             dgv_order.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv_order.Size = new Size(956, 768);
+            dgv_order.Size = new Size(765, 614);
             dgv_order.TabIndex = 1;
             // 
             // btn_increase
             // 
             btn_increase.BackColor = Color.Chocolate;
             btn_increase.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_increase.Location = new Point(0, 239);
-            btn_increase.Margin = new Padding(4);
+            btn_increase.Location = new Point(0, 191);
             btn_increase.Name = "btn_increase";
-            btn_increase.Size = new Size(425, 65);
+            btn_increase.Size = new Size(340, 52);
             btn_increase.TabIndex = 7;
             btn_increase.Text = "Increase quantity";
             btn_increase.UseVisualStyleBackColor = false;
@@ -72,10 +73,9 @@
             // 
             btn_reduce.BackColor = Color.Chocolate;
             btn_reduce.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_reduce.Location = new Point(0, 325);
-            btn_reduce.Margin = new Padding(4);
+            btn_reduce.Location = new Point(0, 260);
             btn_reduce.Name = "btn_reduce";
-            btn_reduce.Size = new Size(425, 65);
+            btn_reduce.Size = new Size(340, 52);
             btn_reduce.TabIndex = 8;
             btn_reduce.Text = "Reduce quantity";
             btn_reduce.UseVisualStyleBackColor = false;
@@ -86,10 +86,9 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(490, 52);
-            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Location = new Point(392, 42);
             label1.Name = "label1";
-            label1.Size = new Size(0, 76);
+            label1.Size = new Size(0, 62);
             label1.TabIndex = 9;
             // 
             // label2
@@ -97,10 +96,9 @@
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(490, 52);
-            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Location = new Point(392, 42);
             label2.Name = "label2";
-            label2.Size = new Size(418, 76);
+            label2.Size = new Size(343, 62);
             label2.TabIndex = 10;
             label2.Text = "Cart Shopping";
             // 
@@ -108,10 +106,9 @@
             // 
             btn_buying.BackColor = Color.SandyBrown;
             btn_buying.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_buying.Location = new Point(0, 471);
-            btn_buying.Margin = new Padding(4);
+            btn_buying.Location = new Point(0, 377);
             btn_buying.Name = "btn_buying";
-            btn_buying.Size = new Size(425, 65);
+            btn_buying.Size = new Size(340, 52);
             btn_buying.TabIndex = 11;
             btn_buying.Text = "Buying";
             btn_buying.UseVisualStyleBackColor = false;
@@ -120,10 +117,9 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI Black", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label3.Location = new Point(4, 195);
-            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Location = new Point(3, 156);
             label3.Name = "label3";
-            label3.Size = new Size(259, 30);
+            label3.Size = new Size(209, 23);
             label3.TabIndex = 12;
             label3.Text = "Click on the product to :";
             // 
@@ -131,10 +127,9 @@
             // 
             btn_remove.BackColor = Color.Chocolate;
             btn_remove.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_remove.Location = new Point(0, 398);
-            btn_remove.Margin = new Padding(4);
+            btn_remove.Location = new Point(0, 318);
             btn_remove.Name = "btn_remove";
-            btn_remove.Size = new Size(425, 65);
+            btn_remove.Size = new Size(340, 52);
             btn_remove.TabIndex = 13;
             btn_remove.Text = "Remove Product";
             btn_remove.UseVisualStyleBackColor = false;
@@ -142,27 +137,49 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(39, 889);
+            label4.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label4.Location = new Point(3, 710);
+            label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
-            label4.Size = new Size(148, 32);
+            label4.Size = new Size(127, 28);
             label4.TabIndex = 14;
             label4.Text = "Total Price :";
             // 
             // txt_total
             // 
             txt_total.Enabled = false;
-            txt_total.Location = new Point(193, 892);
+            txt_total.Location = new Point(134, 714);
+            txt_total.Margin = new Padding(2, 2, 2, 2);
             txt_total.Name = "txt_total";
             txt_total.ReadOnly = true;
-            txt_total.Size = new Size(228, 31);
+            txt_total.Size = new Size(202, 27);
             txt_total.TabIndex = 15;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Black", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label5.Location = new Point(3, 670);
+            label5.Margin = new Padding(2, 0, 2, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(154, 23);
+            label5.TabIndex = 16;
+            label5.Text = "Customer Name :";
+            // 
+            // txt_customer_name
+            // 
+            txt_customer_name.Location = new Point(162, 674);
+            txt_customer_name.Name = "txt_customer_name";
+            txt_customer_name.Size = new Size(174, 27);
+            txt_customer_name.TabIndex = 17;
             // 
             // UC_Cart
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.NavajoWhite;
+            Controls.Add(txt_customer_name);
+            Controls.Add(label5);
             Controls.Add(txt_total);
             Controls.Add(label4);
             Controls.Add(btn_remove);
@@ -173,9 +190,8 @@
             Controls.Add(btn_reduce);
             Controls.Add(btn_increase);
             Controls.Add(dgv_order);
-            Margin = new Padding(4);
             Name = "UC_Cart";
-            Size = new Size(1388, 966);
+            Size = new Size(1110, 773);
             ((System.ComponentModel.ISupportInitialize)dgv_order).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -193,5 +209,7 @@
         private Button btn_remove;
         private Label label4;
         private TextBox txt_total;
+        private Label label5;
+        private TextBox txt_customer_name;
     }
 }
