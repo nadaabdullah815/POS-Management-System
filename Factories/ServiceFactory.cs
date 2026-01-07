@@ -18,6 +18,7 @@ namespace Adavanced_programming_project.Factories
         private static OrderService _orderService;
         private static InvoiceService _invoiceService;
         public static CheckoutService _checkoutService;
+        public static ReportService _reportService;
         public static CategoryService GetCategoryService()
         {
             if (_categoryService == null)
@@ -66,6 +67,14 @@ namespace Adavanced_programming_project.Factories
             }
             return _checkoutService;
         }
+        public static ReportService GetReportService()
+        {
+            if (_reportService == null)
+            {
+                CreateServices();
+            }
+            return _reportService;
+        }
         private static void CreateServices()
         {
             //Repository
@@ -81,6 +90,8 @@ namespace Adavanced_programming_project.Factories
             _orderService = new OrderService(_productService);
             _invoiceService = new InvoiceService(invoiceRepo);
             _checkoutService = new CheckoutService(_invoiceService);
+            _reportService = new ReportService(invoiceRepo);
+
 
             _categoryService.SetProductService(_productService);
             
