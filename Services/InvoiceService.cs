@@ -2,6 +2,7 @@
 using Adavanced_programming_project.Interfaces;
 using Adavanced_programming_project.Mappers;
 using Adavanced_programming_project.Models;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,13 +14,14 @@ namespace Adavanced_programming_project.Services
     public class InvoiceService
     {
         private readonly IRepository<Invoice> _invoiceRepo;
+       
 
         public InvoiceService(IRepository<Invoice> invoiceRepo)
         {
             _invoiceRepo = invoiceRepo;
         }
 
-        public Invoice CreateInvoice(Order order)
+        public void CreateInvoice(Order order)
         {
             if (order == null || order.Items.Count == 0)
                 throw new TheOrderIsEmptyException();
@@ -29,7 +31,6 @@ namespace Adavanced_programming_project.Services
 
             _invoiceRepo.Add(invoice);
 
-            return invoice;
         }
 
         public string BuildInvoiceText(Invoice invoice)
@@ -72,5 +73,8 @@ namespace Adavanced_programming_project.Services
 
             return invoice;
         }
+
+       
+        
     }
 }
