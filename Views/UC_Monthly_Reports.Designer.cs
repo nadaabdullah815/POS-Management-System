@@ -29,14 +29,16 @@
         private void InitializeComponent()
         {
             label1 = new Label();
-            comboBox1 = new ComboBox();
+            cmb_month = new ComboBox();
             label2 = new Label();
-            comboBox2 = new ComboBox();
-            button1 = new Button();
+            cmb_year = new ComboBox();
+            btn_show = new Button();
             label3 = new Label();
             label4 = new Label();
             dgv_invoices = new DataGridView();
             dgv_items_invoice = new DataGridView();
+            k = new Label();
+            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgv_invoices).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgv_items_invoice).BeginInit();
             SuspendLayout();
@@ -45,20 +47,20 @@
             // 
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(8, 19);
+            label1.Location = new Point(8, 18);
             label1.Name = "label1";
             label1.Size = new Size(126, 20);
             label1.TabIndex = 2;
             label1.Text = "Choss the Month :";
             // 
-            // comboBox1
+            // cmb_month
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "January", "", "", "February", "", "", "March", "", "", "April", "", "", "May", "", "", "June", "", "", "July", "", "", "August", "", "", "September", "", "", "October", "", "", "November", "", "", "Decembe" });
-            comboBox1.Location = new Point(140, 11);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(129, 28);
-            comboBox1.TabIndex = 3;
+            cmb_month.FormattingEnabled = true;
+            cmb_month.Items.AddRange(new object[] { "January", "", "", "February", "", "", "March", "", "", "April", "", "", "May", "", "", "June", "", "", "July", "", "", "August", "", "", "September", "", "", "October", "", "", "November", "", "", "Decembe" });
+            cmb_month.Location = new Point(140, 11);
+            cmb_month.Name = "cmb_month";
+            cmb_month.Size = new Size(129, 28);
+            cmb_month.TabIndex = 3;
             // 
             // label2
             // 
@@ -70,25 +72,25 @@
             label2.TabIndex = 4;
             label2.Text = "Choss the Year :";
             // 
-            // comboBox2
+            // cmb_year
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(412, 10);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(151, 28);
-            comboBox2.TabIndex = 5;
+            cmb_year.FormattingEnabled = true;
+            cmb_year.Location = new Point(412, 10);
+            cmb_year.Name = "cmb_year";
+            cmb_year.Size = new Size(151, 28);
+            cmb_year.TabIndex = 5;
             // 
-            // button1
+            // btn_show
             // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = Color.DeepSkyBlue;
-            button1.Font = new Font("Segoe UI Semibold", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(617, 10);
-            button1.Name = "button1";
-            button1.Size = new Size(108, 36);
-            button1.TabIndex = 6;
-            button1.Text = "Show Reports";
-            button1.UseVisualStyleBackColor = false;
+            btn_show.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btn_show.BackColor = Color.DeepSkyBlue;
+            btn_show.Font = new Font("Segoe UI Semibold", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_show.Location = new Point(593, 10);
+            btn_show.Name = "btn_show";
+            btn_show.Size = new Size(132, 42);
+            btn_show.TabIndex = 6;
+            btn_show.Text = "Show Reports";
+            btn_show.UseVisualStyleBackColor = false;
             // 
             // label3
             // 
@@ -130,22 +132,48 @@
             dgv_items_invoice.Location = new Point(0, 439);
             dgv_items_invoice.Name = "dgv_items_invoice";
             dgv_items_invoice.RowHeadersWidth = 51;
-            dgv_items_invoice.Size = new Size(757, 322);
+            dgv_items_invoice.Size = new Size(757, 269);
             dgv_items_invoice.TabIndex = 10;
+            // 
+            // k
+            // 
+            k.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            k.AutoSize = true;
+            k.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            k.ForeColor = Color.White;
+            k.Location = new Point(8, 721);
+            k.Name = "k";
+            k.Size = new Size(175, 31);
+            k.TabIndex = 11;
+            k.Text = "Total Revenue :";
+            // 
+            // label5
+            // 
+            label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(202, 730);
+            label5.Name = "label5";
+            label5.Size = new Size(55, 23);
+            label5.TabIndex = 12;
+            label5.Text = "000.0";
             // 
             // UC_Monthly_Reports
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
+            Controls.Add(label5);
+            Controls.Add(k);
             Controls.Add(dgv_items_invoice);
             Controls.Add(dgv_invoices);
             Controls.Add(label4);
             Controls.Add(label3);
-            Controls.Add(button1);
-            Controls.Add(comboBox2);
+            Controls.Add(btn_show);
+            Controls.Add(cmb_year);
             Controls.Add(label2);
-            Controls.Add(comboBox1);
+            Controls.Add(cmb_month);
             Controls.Add(label1);
             Name = "UC_Monthly_Reports";
             Size = new Size(757, 761);
@@ -157,13 +185,15 @@
 
         #endregion
         private Label label1;
-        private ComboBox comboBox1;
+        private ComboBox cmb_month;
         private Label label2;
-        private ComboBox comboBox2;
-        private Button button1;
+        private ComboBox cmb_year;
+        private Button btn_show;
         private Label label3;
         private Label label4;
         private DataGridView dgv_invoices;
         private DataGridView dgv_items_invoice;
+        private Label k;
+        private Label label5;
     }
 }

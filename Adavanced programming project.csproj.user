@@ -19,6 +19,9 @@
     <Compile Update="Views\UC_Cart.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Update="Views\UC_Customer_Reports.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Update="Views\UC_Invoice.cs">
       <SubType>UserControl</SubType>
     </Compile>

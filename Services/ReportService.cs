@@ -20,6 +20,20 @@ namespace Adavanced_programming_project.Services
         //**********MonthlyReport**********
         public MonthlyReport GetMonthlyReport(int month, int year)
         {
+            if (month < 1 || month > 12)
+                throw new ArgumentException("Invalid month. Month must be between 1 and 12.");
+
+            
+            if (year < 2000)
+                throw new ArgumentException("Year is too old.");
+
+            var now = DateTime.Now;
+
+           
+            if (year > now.Year || (year == now.Year && month > now.Month))
+                throw new ArgumentException("You cannot generate a report for a future date.");
+
+
             var invoices = _invoiceRepo.GetAll()
                 .Where(i => i.CreatedAt.Month == month &&
                 i.CreatedAt.Year == year)

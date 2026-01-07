@@ -126,10 +126,10 @@ namespace Adavanced_programming_project.Views
                 {
                     try
                     {
-                        _categoryService.DeleteCategory(category.Id); // استدعاء السيرفيس للحذف
-                        LoadCategoriesGrid();    // تحديث DataGridView
-                        LoadCategoriesCombo();   // تحديث ComboBox
-                        txt_category_name.Clear(); // مسح TextBox بعد الحذف
+                        _categoryService.DeleteCategory(category.Id); 
+                        LoadCategoriesGrid();    
+                        LoadCategoriesCombo();  
+                        txt_category_name.Clear(); 
                     }
                     catch (Exception ex)
                     {

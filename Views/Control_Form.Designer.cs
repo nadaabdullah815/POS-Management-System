@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btn_customer_reports = new Button();
             label1 = new Label();
             btn_back = new Button();
             btn_monthly_reports = new Button();
@@ -36,7 +37,6 @@
             btn_management_cate = new Button();
             pictureBox1 = new PictureBox();
             panel_main2 = new Panel();
-            btn_customer_reports = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -56,6 +56,18 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(372, 718);
             panel1.TabIndex = 1;
+            // 
+            // btn_customer_reports
+            // 
+            btn_customer_reports.BackColor = SystemColors.ActiveBorder;
+            btn_customer_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_customer_reports.Location = new Point(0, 397);
+            btn_customer_reports.Name = "btn_customer_reports";
+            btn_customer_reports.Size = new Size(372, 67);
+            btn_customer_reports.TabIndex = 7;
+            btn_customer_reports.Text = "Customer Reports";
+            btn_customer_reports.UseVisualStyleBackColor = false;
+            btn_customer_reports.Click += btn_customer_reports_Click;
             // 
             // label1
             // 
@@ -132,17 +144,6 @@
             panel_main2.Name = "panel_main2";
             panel_main2.Size = new Size(989, 715);
             panel_main2.TabIndex = 2;
-            // 
-            // btn_customer_reports
-            // 
-            btn_customer_reports.BackColor = SystemColors.ActiveBorder;
-            btn_customer_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_customer_reports.Location = new Point(0, 397);
-            btn_customer_reports.Name = "btn_customer_reports";
-            btn_customer_reports.Size = new Size(372, 67);
-            btn_customer_reports.TabIndex = 7;
-            btn_customer_reports.Text = "Customer Reports";
-            btn_customer_reports.UseVisualStyleBackColor = false;
             // 
             // Control_Form
             // 
