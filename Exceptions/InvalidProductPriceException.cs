@@ -8,7 +8,7 @@ namespace Adavanced_programming_project.Exceptions
 {
     internal class InvalidProductPriceException : Exception
     {
-        public InvalidProductPriceException() : base("Price cannot be negative")
+        public InvalidProductPriceException() : base("Price cannot be 0 or negative")
         { }
     }
 }

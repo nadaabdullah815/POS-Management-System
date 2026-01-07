@@ -29,6 +29,10 @@ namespace Adavanced_programming_project.Services
             {
                 throw new Exception("Sale price cannot be less than purchase price.");
             }
+            if (quantity <= 0)
+            {
+                throw new Exception("Quantity cannot be 0 or negative");
+            }
             var category = _categoryService.GetAll().FirstOrDefault(c => c.Id == categoryId);
 
             var existingProducts = GetAll();
@@ -47,6 +51,10 @@ namespace Adavanced_programming_project.Services
             if (salePrice < purchasePrice)
             {
                 throw new Exception("Sale price cannot be less than purchase price.");
+            }
+            if (quantity <= 0)
+            {
+                throw new Exception("Quantity cannot be 0 or negative");
             }
             var products = GetAll();
             var product = products.FirstOrDefault(p => p.Id == id);

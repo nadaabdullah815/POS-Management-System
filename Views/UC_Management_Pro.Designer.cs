@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            txt_sale_price = new TextBox();
+            lbl8 = new Label();
             textBox3 = new TextBox();
             label7 = new Label();
             textBox2 = new TextBox();
@@ -46,8 +48,6 @@
             comboBox_categories = new ComboBox();
             dataGridView1 = new DataGridView();
             label1 = new Label();
-            lbl8 = new Label();
-            txt_sale_price = new TextBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -74,15 +74,33 @@
             panel1.Controls.Add(label2);
             panel1.Controls.Add(comboBox_categories);
             panel1.Location = new Point(4, 2);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
             panel1.Size = new Size(442, 958);
             panel1.TabIndex = 4;
             // 
+            // txt_sale_price
+            // 
+            txt_sale_price.Location = new Point(0, 541);
+            txt_sale_price.Name = "txt_sale_price";
+            txt_sale_price.PlaceholderText = "Sale Price";
+            txt_sale_price.Size = new Size(438, 31);
+            txt_sale_price.TabIndex = 17;
+            // 
+            // lbl8
+            // 
+            lbl8.AutoSize = true;
+            lbl8.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
+            lbl8.Location = new Point(4, 505);
+            lbl8.Name = "lbl8";
+            lbl8.Size = new Size(178, 30);
+            lbl8.TabIndex = 16;
+            lbl8.Text = "Enter Sale Price :";
+            // 
             // textBox3
             // 
             textBox3.Location = new Point(-4, 622);
-            textBox3.Margin = new Padding(4, 4, 4, 4);
+            textBox3.Margin = new Padding(4);
             textBox3.Name = "textBox3";
             textBox3.PlaceholderText = "Product Description";
             textBox3.Size = new Size(442, 31);
@@ -102,7 +120,7 @@
             // textBox2
             // 
             textBox2.Location = new Point(-4, 458);
-            textBox2.Margin = new Padding(4, 4, 4, 4);
+            textBox2.Margin = new Padding(4);
             textBox2.Name = "textBox2";
             textBox2.PlaceholderText = "Purchase Price";
             textBox2.Size = new Size(442, 31);
@@ -122,7 +140,7 @@
             // textBox1
             // 
             textBox1.Location = new Point(0, 371);
-            textBox1.Margin = new Padding(4, 4, 4, 4);
+            textBox1.Margin = new Padding(4);
             textBox1.Name = "textBox1";
             textBox1.PlaceholderText = "Product quantity";
             textBox1.Size = new Size(442, 31);
@@ -144,53 +162,57 @@
             btn_save.BackColor = Color.DodgerBlue;
             btn_save.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_save.Location = new Point(-4, 889);
-            btn_save.Margin = new Padding(4, 4, 4, 4);
+            btn_save.Margin = new Padding(4);
             btn_save.Name = "btn_save";
             btn_save.Size = new Size(446, 65);
             btn_save.TabIndex = 9;
             btn_save.Text = "Save";
             btn_save.UseVisualStyleBackColor = false;
+            btn_save.Click += btn_save_Click;
             // 
             // btn_remove_pro
             // 
             btn_remove_pro.BackColor = Color.Gray;
             btn_remove_pro.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_remove_pro.Location = new Point(-4, 816);
-            btn_remove_pro.Margin = new Padding(4, 4, 4, 4);
+            btn_remove_pro.Margin = new Padding(4);
             btn_remove_pro.Name = "btn_remove_pro";
             btn_remove_pro.Size = new Size(446, 65);
             btn_remove_pro.TabIndex = 8;
             btn_remove_pro.Text = "Remove a Product";
             btn_remove_pro.UseVisualStyleBackColor = false;
+            btn_remove_pro.Click += btn_remove_pro_Click;
             // 
             // btn_edit_pro
             // 
             btn_edit_pro.BackColor = Color.Gray;
             btn_edit_pro.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_edit_pro.Location = new Point(0, 744);
-            btn_edit_pro.Margin = new Padding(4, 4, 4, 4);
+            btn_edit_pro.Margin = new Padding(4);
             btn_edit_pro.Name = "btn_edit_pro";
             btn_edit_pro.Size = new Size(442, 65);
             btn_edit_pro.TabIndex = 7;
             btn_edit_pro.Text = "Edit a Product";
             btn_edit_pro.UseVisualStyleBackColor = false;
+            btn_edit_pro.Click += btn_edit_pro_Click;
             // 
             // btn_add_pro
             // 
             btn_add_pro.BackColor = Color.Gray;
             btn_add_pro.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btn_add_pro.Location = new Point(-4, 671);
-            btn_add_pro.Margin = new Padding(4, 4, 4, 4);
+            btn_add_pro.Margin = new Padding(4);
             btn_add_pro.Name = "btn_add_pro";
             btn_add_pro.Size = new Size(446, 65);
             btn_add_pro.TabIndex = 6;
             btn_add_pro.Text = "Add a new Product";
             btn_add_pro.UseVisualStyleBackColor = false;
+            btn_add_pro.Click += btn_add_pro_Click;
             // 
             // txt_product_name
             // 
             txt_product_name.Location = new Point(0, 285);
-            txt_product_name.Margin = new Padding(4, 4, 4, 4);
+            txt_product_name.Margin = new Padding(4);
             txt_product_name.Name = "txt_product_name";
             txt_product_name.PlaceholderText = "Product name";
             txt_product_name.Size = new Size(442, 31);
@@ -231,9 +253,10 @@
             // 
             // comboBox_categories
             // 
+            comboBox_categories.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox_categories.FormattingEnabled = true;
             comboBox_categories.Location = new Point(0, 188);
-            comboBox_categories.Margin = new Padding(4, 4, 4, 4);
+            comboBox_categories.Margin = new Padding(4);
             comboBox_categories.Name = "comboBox_categories";
             comboBox_categories.Size = new Size(442, 33);
             comboBox_categories.TabIndex = 1;
@@ -244,7 +267,7 @@
             dataGridView1.BackgroundColor = SystemColors.Control;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(446, 190);
-            dataGridView1.Margin = new Padding(4, 4, 4, 4);
+            dataGridView1.Margin = new Padding(4);
             dataGridView1.MultiSelect = false;
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
@@ -252,6 +275,7 @@
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(1076, 774);
             dataGridView1.TabIndex = 5;
+            dataGridView1.SelectionChanged += dataGridView1_SelectionChanged_1;
             // 
             // label1
             // 
@@ -265,24 +289,6 @@
             label1.TabIndex = 6;
             label1.Text = "Products Management";
             // 
-            // lbl8
-            // 
-            lbl8.AutoSize = true;
-            lbl8.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic);
-            lbl8.Location = new Point(4, 505);
-            lbl8.Name = "lbl8";
-            lbl8.Size = new Size(178, 30);
-            lbl8.TabIndex = 16;
-            lbl8.Text = "Enter Sale Price :";
-            // 
-            // txt_sale_price
-            // 
-            txt_sale_price.Location = new Point(0, 541);
-            txt_sale_price.Name = "txt_sale_price";
-            txt_sale_price.PlaceholderText = "Sale Price";
-            txt_sale_price.Size = new Size(438, 31);
-            txt_sale_price.TabIndex = 17;
-            // 
             // UC_Management_Pro
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -291,7 +297,7 @@
             Controls.Add(label1);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "UC_Management_Pro";
             Size = new Size(1522, 964);
             panel1.ResumeLayout(false);
