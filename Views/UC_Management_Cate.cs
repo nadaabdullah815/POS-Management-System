@@ -119,8 +119,8 @@ namespace Adavanced_programming_project.Views
             if (dgv_categories.CurrentRow?.DataBoundItem is Category category)
             {
                 var confirm = MessageBox.Show(
-                    $"Are you sure you want to delete '{category.Name}'?","Confirm Delete",
-                    MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+                    $"Are you sure you want to delete '{category.Name}'?", "Confirm Delete",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (confirm == DialogResult.Yes)
                 {
@@ -147,11 +147,9 @@ namespace Adavanced_programming_project.Views
         //confirm save
         private void btn_save_Click(object sender, EventArgs e)
         {
-            
+
             MessageBox.Show("All changes saved!", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-
-
     }
 }
 
