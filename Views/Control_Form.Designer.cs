@@ -33,10 +33,11 @@
             label1 = new Label();
             btn_back = new Button();
             btn_monthly_reports = new Button();
-            btn_managemen_pro = new Button();
-            btn_management_cate = new Button();
+            btn_products_manag = new Button();
+            btn_categories_manag = new Button();
             pictureBox1 = new PictureBox();
             panel_main2 = new Panel();
+            btn_users_manag = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -45,12 +46,13 @@
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = SystemColors.ActiveCaptionText;
+            panel1.Controls.Add(btn_users_manag);
             panel1.Controls.Add(btn_customer_reports);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(btn_back);
             panel1.Controls.Add(btn_monthly_reports);
-            panel1.Controls.Add(btn_managemen_pro);
-            panel1.Controls.Add(btn_management_cate);
+            panel1.Controls.Add(btn_products_manag);
+            panel1.Controls.Add(btn_categories_manag);
             panel1.Controls.Add(pictureBox1);
             panel1.Location = new Point(3, 0);
             panel1.Name = "panel1";
@@ -61,7 +63,7 @@
             // 
             btn_customer_reports.BackColor = SystemColors.ActiveBorder;
             btn_customer_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_customer_reports.Location = new Point(0, 397);
+            btn_customer_reports.Location = new Point(0, 473);
             btn_customer_reports.Name = "btn_customer_reports";
             btn_customer_reports.Size = new Size(372, 67);
             btn_customer_reports.TabIndex = 7;
@@ -84,7 +86,7 @@
             // 
             btn_back.BackColor = SystemColors.ActiveBorder;
             btn_back.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_back.Location = new Point(0, 470);
+            btn_back.Location = new Point(0, 546);
             btn_back.Name = "btn_back";
             btn_back.Size = new Size(372, 67);
             btn_back.TabIndex = 4;
@@ -95,7 +97,7 @@
             // 
             btn_monthly_reports.BackColor = SystemColors.ActiveBorder;
             btn_monthly_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_monthly_reports.Location = new Point(0, 327);
+            btn_monthly_reports.Location = new Point(0, 400);
             btn_monthly_reports.Name = "btn_monthly_reports";
             btn_monthly_reports.Size = new Size(372, 67);
             btn_monthly_reports.TabIndex = 3;
@@ -103,29 +105,29 @@
             btn_monthly_reports.UseVisualStyleBackColor = false;
             btn_monthly_reports.Click += btn_monthly_reports_Click;
             // 
-            // btn_managemen_pro
+            // btn_products_manag
             // 
-            btn_managemen_pro.BackColor = SystemColors.ActiveBorder;
-            btn_managemen_pro.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_managemen_pro.Location = new Point(0, 254);
-            btn_managemen_pro.Name = "btn_managemen_pro";
-            btn_managemen_pro.Size = new Size(372, 67);
-            btn_managemen_pro.TabIndex = 2;
-            btn_managemen_pro.Text = "Products Managment";
-            btn_managemen_pro.UseVisualStyleBackColor = false;
-            btn_managemen_pro.Click += btn_managemen_pro_Click;
+            btn_products_manag.BackColor = SystemColors.ActiveBorder;
+            btn_products_manag.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_products_manag.Location = new Point(0, 254);
+            btn_products_manag.Name = "btn_products_manag";
+            btn_products_manag.Size = new Size(372, 67);
+            btn_products_manag.TabIndex = 2;
+            btn_products_manag.Text = "Products Managment";
+            btn_products_manag.UseVisualStyleBackColor = false;
+            btn_products_manag.Click += btn_managemen_pro_Click;
             // 
-            // btn_management_cate
+            // btn_categories_manag
             // 
-            btn_management_cate.BackColor = SystemColors.ActiveBorder;
-            btn_management_cate.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_management_cate.Location = new Point(0, 181);
-            btn_management_cate.Name = "btn_management_cate";
-            btn_management_cate.Size = new Size(372, 67);
-            btn_management_cate.TabIndex = 1;
-            btn_management_cate.Text = "Categories Management";
-            btn_management_cate.UseVisualStyleBackColor = false;
-            btn_management_cate.Click += btn_management_cate_Click_1;
+            btn_categories_manag.BackColor = SystemColors.ActiveBorder;
+            btn_categories_manag.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_categories_manag.Location = new Point(0, 181);
+            btn_categories_manag.Name = "btn_categories_manag";
+            btn_categories_manag.Size = new Size(372, 67);
+            btn_categories_manag.TabIndex = 1;
+            btn_categories_manag.Text = "Categories Management";
+            btn_categories_manag.UseVisualStyleBackColor = false;
+            btn_categories_manag.Click += btn_management_cate_Click_1;
             // 
             // pictureBox1
             // 
@@ -144,6 +146,18 @@
             panel_main2.Name = "panel_main2";
             panel_main2.Size = new Size(989, 715);
             panel_main2.TabIndex = 2;
+            // 
+            // btn_users_manag
+            // 
+            btn_users_manag.BackColor = SystemColors.ActiveBorder;
+            btn_users_manag.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_users_manag.Location = new Point(0, 327);
+            btn_users_manag.Name = "btn_users_manag";
+            btn_users_manag.Size = new Size(372, 67);
+            btn_users_manag.TabIndex = 8;
+            btn_users_manag.Text = "Users Managment";
+            btn_users_manag.UseVisualStyleBackColor = false;
+            btn_users_manag.Click += btn_users_manag_Click;
             // 
             // Control_Form
             // 
@@ -167,10 +181,11 @@
         private Label label1;
         private Button btn_back;
         private Button btn_monthly_reports;
-        private Button btn_managemen_pro;
-        private Button btn_management_cate;
+        private Button btn_products_manag;
+        private Button btn_categories_manag;
         private PictureBox pictureBox1;
         private Panel panel_main2;
         private Button btn_customer_reports;
+        private Button btn_users_manag;
     }
 }

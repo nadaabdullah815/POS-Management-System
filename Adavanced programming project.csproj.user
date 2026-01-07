@@ -4,9 +4,6 @@
     <Compile Update="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Models\UserControl1.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Update="Views\Control_Form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -25,7 +22,7 @@
     <Compile Update="Views\UC_Invoice.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="Views\UC_Management_Cate.cs">
+    <Compile Update="Views\UC_Categories_Manag.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Views\UC_Management_Pro.cs">
@@ -35,6 +32,9 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Views\UC_Product.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Views\UC_Users_Manag.cs">
       <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>

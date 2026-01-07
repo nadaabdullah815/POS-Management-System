@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Adavanced_programming_project.Models
+namespace Adavanced_programming_project.Views
 {
-    public partial class UserControl1 : UserControl
+    public partial class UC_Users_Manag : UserControl
     {
-        public UserControl1()
+        public UC_Users_Manag()
         {
             InitializeComponent();
         }

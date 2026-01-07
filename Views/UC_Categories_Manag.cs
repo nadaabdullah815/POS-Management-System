@@ -13,10 +13,10 @@ using System.Windows.Forms;
 
 namespace Adavanced_programming_project.Views
 {
-    public partial class UC_Management_Cate : UserControl
+    public partial class UC_Categories_Manag : UserControl
     {
         private readonly CategoryService _categoryService;
-        public UC_Management_Cate()
+        public UC_Categories_Manag()
         {
             InitializeComponent();
             _categoryService = ServiceFactory.GetCategoryService();
