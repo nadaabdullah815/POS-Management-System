@@ -36,11 +36,11 @@
             label3 = new Label();
             label4 = new Label();
             dgv_invoices = new DataGridView();
-            dgv_items_invoice = new DataGridView();
+            dgv_invoice_items = new DataGridView();
             k = new Label();
-            label5 = new Label();
+            label_renevue = new Label();
             ((System.ComponentModel.ISupportInitialize)dgv_invoices).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgv_items_invoice).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_invoice_items).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -56,7 +56,6 @@
             // cmb_month
             // 
             cmb_month.FormattingEnabled = true;
-            cmb_month.Items.AddRange(new object[] { "January", "", "", "February", "", "", "March", "", "", "April", "", "", "May", "", "", "June", "", "", "July", "", "", "August", "", "", "September", "", "", "October", "", "", "November", "", "", "Decembe" });
             cmb_month.Location = new Point(140, 11);
             cmb_month.Name = "cmb_month";
             cmb_month.Size = new Size(129, 28);
@@ -91,6 +90,7 @@
             btn_show.TabIndex = 6;
             btn_show.Text = "Show Reports";
             btn_show.UseVisualStyleBackColor = false;
+            btn_show.Click += btn_show_Click;
             // 
             // label3
             // 
@@ -111,9 +111,9 @@
             label4.ForeColor = Color.White;
             label4.Location = new Point(8, 405);
             label4.Name = "label4";
-            label4.Size = new Size(155, 31);
+            label4.Size = new Size(161, 31);
             label4.TabIndex = 8;
-            label4.Text = "Items Invoice";
+            label4.Text = "Invoice Items ";
             // 
             // dgv_invoices
             // 
@@ -121,19 +121,21 @@
             dgv_invoices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgv_invoices.Location = new Point(-3, 84);
             dgv_invoices.Name = "dgv_invoices";
+            dgv_invoices.ReadOnly = true;
             dgv_invoices.RowHeadersWidth = 51;
             dgv_invoices.Size = new Size(757, 318);
             dgv_invoices.TabIndex = 9;
             // 
-            // dgv_items_invoice
+            // dgv_invoice_items
             // 
-            dgv_items_invoice.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgv_items_invoice.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv_items_invoice.Location = new Point(0, 439);
-            dgv_items_invoice.Name = "dgv_items_invoice";
-            dgv_items_invoice.RowHeadersWidth = 51;
-            dgv_items_invoice.Size = new Size(757, 269);
-            dgv_items_invoice.TabIndex = 10;
+            dgv_invoice_items.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgv_invoice_items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv_invoice_items.Location = new Point(0, 439);
+            dgv_invoice_items.Name = "dgv_invoice_items";
+            dgv_invoice_items.ReadOnly = true;
+            dgv_invoice_items.RowHeadersWidth = 51;
+            dgv_invoice_items.Size = new Size(757, 269);
+            dgv_invoice_items.TabIndex = 10;
             // 
             // k
             // 
@@ -147,26 +149,26 @@
             k.TabIndex = 11;
             k.Text = "Total Revenue :";
             // 
-            // label5
+            // label_renevue
             // 
-            label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.ForeColor = Color.White;
-            label5.Location = new Point(202, 730);
-            label5.Name = "label5";
-            label5.Size = new Size(55, 23);
-            label5.TabIndex = 12;
-            label5.Text = "000.0";
+            label_renevue.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label_renevue.AutoSize = true;
+            label_renevue.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label_renevue.ForeColor = Color.White;
+            label_renevue.Location = new Point(202, 730);
+            label_renevue.Name = "label_renevue";
+            label_renevue.Size = new Size(55, 23);
+            label_renevue.TabIndex = 12;
+            label_renevue.Text = "000.0";
             // 
             // UC_Monthly_Reports
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
-            Controls.Add(label5);
+            Controls.Add(label_renevue);
             Controls.Add(k);
-            Controls.Add(dgv_items_invoice);
+            Controls.Add(dgv_invoice_items);
             Controls.Add(dgv_invoices);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -178,7 +180,7 @@
             Name = "UC_Monthly_Reports";
             Size = new Size(757, 761);
             ((System.ComponentModel.ISupportInitialize)dgv_invoices).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgv_items_invoice).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_invoice_items).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -192,8 +194,8 @@
         private Label label3;
         private Label label4;
         private DataGridView dgv_invoices;
-        private DataGridView dgv_items_invoice;
+        private DataGridView dgv_invoice_items;
         private Label k;
-        private Label label5;
+        private Label label_renevue;
     }
 }

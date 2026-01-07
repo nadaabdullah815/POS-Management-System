@@ -31,7 +31,7 @@
             dgv_invoices = new DataGridView();
             dgv_items_invoice = new DataGridView();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txt_customer_name = new TextBox();
             btn_show = new Button();
             label2 = new Label();
             label3 = new Label();
@@ -70,13 +70,13 @@
             label1.TabIndex = 2;
             label1.Text = "Inter Customer Name :";
             // 
-            // textBox1
+            // txt_customer_name
             // 
-            textBox1.Location = new Point(203, 21);
-            textBox1.Name = "textBox1";
-            textBox1.PlaceholderText = "Customer Name";
-            textBox1.Size = new Size(240, 27);
-            textBox1.TabIndex = 3;
+            txt_customer_name.Location = new Point(203, 21);
+            txt_customer_name.Name = "txt_customer_name";
+            txt_customer_name.PlaceholderText = "Customer Name";
+            txt_customer_name.Size = new Size(240, 27);
+            txt_customer_name.TabIndex = 3;
             // 
             // btn_show
             // 
@@ -89,6 +89,7 @@
             btn_show.TabIndex = 4;
             btn_show.Text = "Show Reports";
             btn_show.UseVisualStyleBackColor = false;
+            btn_show.Click += btn_show_Click;
             // 
             // label2
             // 
@@ -121,7 +122,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(btn_show);
-            Controls.Add(textBox1);
+            Controls.Add(txt_customer_name);
             Controls.Add(label1);
             Controls.Add(dgv_items_invoice);
             Controls.Add(dgv_invoices);
@@ -138,7 +139,7 @@
         private DataGridView dgv_invoices;
         private DataGridView dgv_items_invoice;
         private Label label1;
-        private TextBox textBox1;
+        private TextBox txt_customer_name;
         private Button btn_show;
         private Label label2;
         private Label label3;
