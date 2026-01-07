@@ -26,6 +26,7 @@ namespace Adavanced_programming_project.Views
         {
             dgv_order.DataSource = null;
             dgv_order.DataSource = _orderService.GetCurrentOrder().Items;
+            dgv_order.Columns["ProductId"].Visible = false;
             txt_total.Text = _orderService.GetCurrentOrder().TotalPrice.ToString("C");
         }
 
@@ -78,6 +79,18 @@ namespace Adavanced_programming_project.Views
                 RefreshOrder();
             }
 
+        }
+
+        private void btn_remove_Click(object sender, EventArgs e)
+        {
+            if (dgv_order.CurrentRow == null)
+            {
+                MessageBox.Show("Select a product first");
+                return;
+            }
+            var item = (OrderItem)dgv_order.CurrentRow.DataBoundItem;
+            _orderService.RemoveProduct(item.ProductId);
+            RefreshOrder();
         }
     }
 }

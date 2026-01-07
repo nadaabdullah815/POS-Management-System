@@ -45,22 +45,14 @@ namespace Adavanced_programming_project.Services
             var product = _productService.GetById(productId);
             var items = _currentOrder.Items;
 
-            for (int i = 0; i < items.Count; i++)
+            // تحقق إذا المنتج موجود بالسلة
+            var existingItem = items.FirstOrDefault(i => i.ProductId == productId);
+            if (existingItem.ProductId != Guid.Empty)
             {
-                if (items[i].ProductId == productId)
-                {
-                    var item = items[i];
-                    item.Quantity += quantity;
-
-                    if (item.Quantity > product.Quantity)
-                        throw new Exception("Quantity exceeds stock");
-
-                    items[i] = item;
-                    UpdateTotal();
-                    return;
-                }
+                throw new Exception("This product is already in the cart.");
             }
 
+            // تحقق إذا الكمية المطلوبة أكبر من المخزون
             if (quantity > product.Quantity)
                 throw new Exception("Quantity exceeds stock");
 
@@ -74,6 +66,45 @@ namespace Adavanced_programming_project.Services
 
             UpdateTotal();
         }
+
+
+        /* public void AddProduct(Guid productId, int quantity)
+         {
+             if (quantity <= 0)
+                 throw new Exception("Quantity must be greater than zero");
+
+             var product = _productService.GetById(productId);
+             var items = _currentOrder.Items;
+
+             for (int i = 0; i < items.Count; i++)
+             {
+                 if (items[i].ProductId == productId)
+                 {
+                     var item = items[i];
+                     item.Quantity += quantity;
+
+                     if (item.Quantity > product.Quantity)
+                         throw new Exception("Quantity exceeds stock");
+
+                     items[i] = item;
+                     UpdateTotal();
+                     return;
+                 }
+             }
+
+             if (quantity > product.Quantity)
+                 throw new Exception("Quantity exceeds stock");
+
+             items.Add(new OrderItem
+             {
+                 ProductId = product.Id,
+                 ProductName = product.Name,
+                 UnitPrice = product.SalePrice,
+                 Quantity = quantity
+             });
+
+             UpdateTotal();
+         } */
 
         public void DecreaseProduct(Guid productId)
         {
@@ -103,11 +134,17 @@ namespace Adavanced_programming_project.Services
         {
             return new Order();
         }
-        private void UpdateTotal()
+
+        private decimal UpdateTotal()
         {
-            //using extension method
-            _currentOrder.TotalPrice = _currentOrder.Items.CalculateTotal();
+            return _currentOrder.Items.Sum(i => i.TotalPrice);
         }
+
+        //private void UpdateTotal()
+        //{
+        //    //using extension method
+        //    _currentOrder.TotalPrice = _currentOrder.Items.CalculateTotal();
+        //}
         public Order GetCurrentOrder()
         {
             return _currentOrder;
