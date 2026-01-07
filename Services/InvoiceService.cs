@@ -21,7 +21,7 @@ namespace Adavanced_programming_project.Services
             _invoiceRepo = invoiceRepo;
         }
 
-        public void CreateInvoice(Order order)
+        public Invoice CreateInvoice(Order order)
         {
             if (order == null || order.Items.Count == 0)
                 throw new TheOrderIsEmptyException();
@@ -30,7 +30,7 @@ namespace Adavanced_programming_project.Services
             var invoice = OrderInvoiceMapper.MapToInvoiceItem(order);
 
             _invoiceRepo.Add(invoice);
-
+            return invoice;
         }
 
         public string BuildInvoiceText(Invoice invoice)

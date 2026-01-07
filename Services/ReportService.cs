@@ -97,7 +97,7 @@ namespace Adavanced_programming_project.Services
 
             return sb.ToString();
 
-        }
+        }  
 
         //Method Print Details
         private void AppendInvoiceDetails(StringBuilder sb, Invoice invoice)

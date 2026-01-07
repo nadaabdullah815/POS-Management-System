@@ -76,7 +76,7 @@ namespace Adavanced_programming_project.Views
                     LoadProductsByCategory(_selectedCategoryId.Value);
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) 
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

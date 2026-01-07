@@ -30,18 +30,18 @@
         {
             panel1 = new Panel();
             btn_save = new Button();
-            btn_remove_cate = new Button();
-            btn_edit_cate = new Button();
+            btn_delete_cate = new Button();
+            btn_update_cate = new Button();
             btn_add_cate = new Button();
-            textBox1 = new TextBox();
+            txt_category_name = new TextBox();
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
             comboBox_categories = new ComboBox();
-            dataGridView1 = new DataGridView();
+            dgv_categories = new DataGridView();
             label1 = new Label();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_categories).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -49,10 +49,10 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = Color.Silver;
             panel1.Controls.Add(btn_save);
-            panel1.Controls.Add(btn_remove_cate);
-            panel1.Controls.Add(btn_edit_cate);
+            panel1.Controls.Add(btn_delete_cate);
+            panel1.Controls.Add(btn_update_cate);
             panel1.Controls.Add(btn_add_cate);
-            panel1.Controls.Add(textBox1);
+            panel1.Controls.Add(txt_category_name);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
@@ -73,27 +73,27 @@
             btn_save.Text = "Save";
             btn_save.UseVisualStyleBackColor = false;
             // 
-            // btn_remove_cate
+            // btn_delete_cate
             // 
-            btn_remove_cate.BackColor = Color.Gray;
-            btn_remove_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_remove_cate.Location = new Point(-3, 403);
-            btn_remove_cate.Name = "btn_remove_cate";
-            btn_remove_cate.Size = new Size(357, 52);
-            btn_remove_cate.TabIndex = 8;
-            btn_remove_cate.Text = "Remove a category";
-            btn_remove_cate.UseVisualStyleBackColor = false;
+            btn_delete_cate.BackColor = Color.Gray;
+            btn_delete_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_delete_cate.Location = new Point(-3, 403);
+            btn_delete_cate.Name = "btn_delete_cate";
+            btn_delete_cate.Size = new Size(357, 52);
+            btn_delete_cate.TabIndex = 8;
+            btn_delete_cate.Text = "Delete a category";
+            btn_delete_cate.UseVisualStyleBackColor = false;
             // 
-            // btn_edit_cate
+            // btn_update_cate
             // 
-            btn_edit_cate.BackColor = Color.Gray;
-            btn_edit_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_edit_cate.Location = new Point(0, 345);
-            btn_edit_cate.Name = "btn_edit_cate";
-            btn_edit_cate.Size = new Size(354, 52);
-            btn_edit_cate.TabIndex = 7;
-            btn_edit_cate.Text = "Edit a category";
-            btn_edit_cate.UseVisualStyleBackColor = false;
+            btn_update_cate.BackColor = Color.Gray;
+            btn_update_cate.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_update_cate.Location = new Point(0, 345);
+            btn_update_cate.Name = "btn_update_cate";
+            btn_update_cate.Size = new Size(354, 52);
+            btn_update_cate.TabIndex = 7;
+            btn_update_cate.Text = "Update a category";
+            btn_update_cate.UseVisualStyleBackColor = false;
             // 
             // btn_add_cate
             // 
@@ -106,13 +106,13 @@
             btn_add_cate.Text = "Add a new category";
             btn_add_cate.UseVisualStyleBackColor = false;
             // 
-            // textBox1
+            // txt_category_name
             // 
-            textBox1.Location = new Point(0, 228);
-            textBox1.Name = "textBox1";
-            textBox1.PlaceholderText = "Category name";
-            textBox1.Size = new Size(351, 27);
-            textBox1.TabIndex = 5;
+            txt_category_name.Location = new Point(0, 228);
+            txt_category_name.Name = "txt_category_name";
+            txt_category_name.PlaceholderText = "Category name";
+            txt_category_name.Size = new Size(351, 27);
+            txt_category_name.TabIndex = 5;
             // 
             // label4
             // 
@@ -120,9 +120,9 @@
             label4.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             label4.Location = new Point(-3, 202);
             label4.Name = "label4";
-            label4.Size = new Size(214, 23);
+            label4.Size = new Size(252, 23);
             label4.TabIndex = 4;
-            label4.Text = "Enter the category name :";
+            label4.Text = "Enter the new category name :";
             // 
             // label3
             // 
@@ -152,16 +152,16 @@
             comboBox_categories.Size = new Size(351, 28);
             comboBox_categories.TabIndex = 1;
             // 
-            // dataGridView1
+            // dgv_categories
             // 
-            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dataGridView1.BackgroundColor = SystemColors.Control;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(360, 153);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(858, 616);
-            dataGridView1.TabIndex = 4;
+            dgv_categories.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgv_categories.BackgroundColor = SystemColors.Control;
+            dgv_categories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv_categories.Location = new Point(360, 153);
+            dgv_categories.Name = "dgv_categories";
+            dgv_categories.RowHeadersWidth = 51;
+            dgv_categories.Size = new Size(858, 616);
+            dgv_categories.TabIndex = 4;
             // 
             // label1
             // 
@@ -180,13 +180,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Silver;
             Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgv_categories);
             Controls.Add(panel1);
             Name = "UC_Management_Cate";
             Size = new Size(1221, 772);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgv_categories).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -194,16 +194,16 @@
         #endregion
 
         private Panel panel1;
-        private Button btn_edit_cate;
+        private Button btn_update_cate;
         private Button btn_add_cate;
-        private TextBox textBox1;
+        private TextBox txt_category_name;
         private Label label4;
         private Label label3;
         private Label label2;
         private ComboBox comboBox_categories;
-        private Button btn_remove_cate;
+        private Button btn_delete_cate;
         private Button btn_save;
-        private DataGridView dataGridView1;
+        private DataGridView dgv_categories;
         private Label label1;
     }
 }

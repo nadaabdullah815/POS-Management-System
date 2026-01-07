@@ -34,5 +34,10 @@ namespace Adavanced_programming_project.Views
         {
             LoadUserControl(new UC_Management_Pro());
         }
+
+        private void btn_monthly_reports_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UC_Monthly_Reports());
+        }
     }
 }

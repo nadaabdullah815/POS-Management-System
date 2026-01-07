@@ -31,11 +31,12 @@
             panel1 = new Panel();
             label1 = new Label();
             btn_back = new Button();
-            btn_reports = new Button();
+            btn_monthly_reports = new Button();
             btn_managemen_pro = new Button();
             btn_management_cate = new Button();
             pictureBox1 = new PictureBox();
             panel_main2 = new Panel();
+            btn_customer_reports = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -44,9 +45,10 @@
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = SystemColors.ActiveCaptionText;
+            panel1.Controls.Add(btn_customer_reports);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(btn_back);
-            panel1.Controls.Add(btn_reports);
+            panel1.Controls.Add(btn_monthly_reports);
             panel1.Controls.Add(btn_managemen_pro);
             panel1.Controls.Add(btn_management_cate);
             panel1.Controls.Add(pictureBox1);
@@ -70,23 +72,24 @@
             // 
             btn_back.BackColor = SystemColors.ActiveBorder;
             btn_back.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_back.Location = new Point(0, 400);
+            btn_back.Location = new Point(0, 470);
             btn_back.Name = "btn_back";
             btn_back.Size = new Size(372, 67);
             btn_back.TabIndex = 4;
             btn_back.Text = "Back";
             btn_back.UseVisualStyleBackColor = false;
             // 
-            // btn_reports
+            // btn_monthly_reports
             // 
-            btn_reports.BackColor = SystemColors.ActiveBorder;
-            btn_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_reports.Location = new Point(0, 327);
-            btn_reports.Name = "btn_reports";
-            btn_reports.Size = new Size(372, 67);
-            btn_reports.TabIndex = 3;
-            btn_reports.Text = "Reports";
-            btn_reports.UseVisualStyleBackColor = false;
+            btn_monthly_reports.BackColor = SystemColors.ActiveBorder;
+            btn_monthly_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_monthly_reports.Location = new Point(0, 327);
+            btn_monthly_reports.Name = "btn_monthly_reports";
+            btn_monthly_reports.Size = new Size(372, 67);
+            btn_monthly_reports.TabIndex = 3;
+            btn_monthly_reports.Text = "Monthly Reports";
+            btn_monthly_reports.UseVisualStyleBackColor = false;
+            btn_monthly_reports.Click += btn_monthly_reports_Click;
             // 
             // btn_managemen_pro
             // 
@@ -130,6 +133,17 @@
             panel_main2.Size = new Size(989, 715);
             panel_main2.TabIndex = 2;
             // 
+            // btn_customer_reports
+            // 
+            btn_customer_reports.BackColor = SystemColors.ActiveBorder;
+            btn_customer_reports.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_customer_reports.Location = new Point(0, 397);
+            btn_customer_reports.Name = "btn_customer_reports";
+            btn_customer_reports.Size = new Size(372, 67);
+            btn_customer_reports.TabIndex = 7;
+            btn_customer_reports.Text = "Customer Reports";
+            btn_customer_reports.UseVisualStyleBackColor = false;
+            // 
             // Control_Form
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -151,10 +165,11 @@
         private Panel panel1;
         private Label label1;
         private Button btn_back;
-        private Button btn_reports;
+        private Button btn_monthly_reports;
         private Button btn_managemen_pro;
         private Button btn_management_cate;
         private PictureBox pictureBox1;
         private Panel panel_main2;
+        private Button btn_customer_reports;
     }
 }
