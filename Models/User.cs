@@ -13,7 +13,6 @@ namespace Adavanced_programming_project.Models
     {
         public Guid Id { get; set; }
         public string UserName { get; set; }
-        // password private set to make it cannot edit out of class
         public string HashPassword { get; set; }
         public UserRole Role { get; private set; }
         public User() { }

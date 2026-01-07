@@ -17,6 +17,7 @@ namespace Adavanced_programming_project.Services
             _productService = productService;
             _currentOrder = CreateNewOrder();
         }
+        // for + button in the cart
         public void AddProduct(Guid productId)
         {
             var product = _productService.GetById(productId);
@@ -46,6 +47,45 @@ namespace Adavanced_programming_project.Services
             });
             UpdateTotal();
         }
+        // for add quantity from products form
+        public void AddProduct(Guid productId, int quantity)
+        {
+            if (quantity <= 0)
+                throw new Exception("Quantity must be greater than zero");
+
+            var product = _productService.GetById(productId);
+            var items = _currentOrder.Items;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i].ProductId == productId)
+                {
+                    var item = items[i];
+                    item.Quantity += quantity;
+
+                    if (item.Quantity > product.Quantity)
+                        throw new Exception("Quantity exceeds stock");
+
+                    items[i] = item;
+                    UpdateTotal();
+                    return;
+                }
+            }
+
+            if (quantity > product.Quantity)
+                throw new Exception("Quantity exceeds stock");
+
+            items.Add(new OrderItem
+            {
+                ProductId = product.Id,
+                ProductName = product.Name,
+                UnitPrice = product.SalePrice,
+                Quantity = quantity
+            });
+
+            UpdateTotal();
+        }
+
         public void DecreaseProduct(Guid productId)
         {
             var items = _currentOrder.Items;
@@ -69,6 +109,19 @@ namespace Adavanced_programming_project.Services
                 }
             }
         }
+        public bool RemoveProduct(Guid productId)
+        {
+            var items = _currentOrder.Items;
+
+            var index = items.FindIndex(i => i.ProductId == productId);
+            if (index == -1)
+                return false;
+
+            items.RemoveAt(index);
+            UpdateTotal();
+            return true;
+        }
+
         private Order CreateNewOrder()
         {
             return new Order();
