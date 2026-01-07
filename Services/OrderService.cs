@@ -18,33 +18,22 @@ namespace Adavanced_programming_project.Services
             _currentOrder = CreateNewOrder();
         }
         // for + button in the cart
-        public void AddProduct(Guid productId)
+        public void IncreaseQuantity(Guid productId)
         {
             var product = _productService.GetById(productId);
-            var items = _currentOrder.Items;
-            /*
-             * search in the list if the product already existing in the order increase the qty
-             * else add it to the order
-             */
-            for (int i = 0; i < items.Count; i++)
-            {
-                if (items[i].ProductId == productId)
-                {
-                    var item = items[i];
-                    item.Quantity++;
-                    items[i] = item;
-                    UpdateTotal();
-                    return;
-                    //ReadMe : OrderService
-                }
-            }
-            items.Add(new OrderItem
-            {
-                ProductId = product.Id,
-                ProductName = product.Name,
-                UnitPrice = product.SalePrice,
-                Quantity = 1
-            });
+            var itemIndex = _currentOrder.Items.FindIndex(i => i.ProductId == productId);
+
+            if (itemIndex == -1)
+                throw new Exception("Product not found in cart");
+
+            var item = _currentOrder.Items[itemIndex];
+
+            if (item.Quantity >= product.Quantity)
+                throw new Exception("Not enough stock available");
+
+            item.Quantity++;
+            _currentOrder.Items[itemIndex] = item;
+
             UpdateTotal();
         }
         // for add quantity from products form
@@ -95,31 +84,19 @@ namespace Adavanced_programming_project.Services
                 {
                     var item = items[i];
                     item.Quantity--;
-                    if (item.Quantity == 0)
-                    {
-                        items.RemoveAt(i);
-                    }
-                    else
-                    {
-                        items[i] = item;
-                    }
+                    items[i] = item;
                     UpdateTotal();
                     return;
                     //ReadMe : OrderService
                 }
             }
         }
-        public bool RemoveProduct(Guid productId)
+        public void RemoveProduct(Guid productId)
         {
             var items = _currentOrder.Items;
-
             var index = items.FindIndex(i => i.ProductId == productId);
-            if (index == -1)
-                return false;
-
             items.RemoveAt(index);
             UpdateTotal();
-            return true;
         }
 
         private Order CreateNewOrder()
