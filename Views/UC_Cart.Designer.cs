@@ -40,6 +40,8 @@
             txt_total = new TextBox();
             label5 = new Label();
             txt_customer_name = new TextBox();
+            label6 = new Label();
+            comboBox1 = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgv_order).BeginInit();
             SuspendLayout();
             // 
@@ -61,7 +63,7 @@
             // 
             btn_increase.BackColor = Color.Chocolate;
             btn_increase.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_increase.Location = new Point(0, 191);
+            btn_increase.Location = new Point(0, 408);
             btn_increase.Name = "btn_increase";
             btn_increase.Size = new Size(340, 52);
             btn_increase.TabIndex = 7;
@@ -73,7 +75,7 @@
             // 
             btn_reduce.BackColor = Color.Chocolate;
             btn_reduce.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_reduce.Location = new Point(0, 260);
+            btn_reduce.Location = new Point(0, 466);
             btn_reduce.Name = "btn_reduce";
             btn_reduce.Size = new Size(340, 52);
             btn_reduce.TabIndex = 8;
@@ -104,20 +106,21 @@
             // 
             // btn_buying
             // 
-            btn_buying.BackColor = Color.SandyBrown;
+            btn_buying.BackColor = Color.DarkGreen;
             btn_buying.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_buying.Location = new Point(0, 377);
+            btn_buying.Location = new Point(2, 317);
             btn_buying.Name = "btn_buying";
-            btn_buying.Size = new Size(340, 52);
+            btn_buying.Size = new Size(337, 52);
             btn_buying.TabIndex = 11;
             btn_buying.Text = "Buying";
             btn_buying.UseVisualStyleBackColor = false;
+            btn_buying.Click += btn_buying_Click;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI Black", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label3.Location = new Point(3, 156);
+            label3.Location = new Point(3, 382);
             label3.Name = "label3";
             label3.Size = new Size(209, 23);
             label3.TabIndex = 12;
@@ -127,7 +130,7 @@
             // 
             btn_remove.BackColor = Color.Chocolate;
             btn_remove.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_remove.Location = new Point(0, 318);
+            btn_remove.Location = new Point(0, 524);
             btn_remove.Name = "btn_remove";
             btn_remove.Size = new Size(340, 52);
             btn_remove.TabIndex = 13;
@@ -138,7 +141,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label4.Location = new Point(3, 710);
+            label4.Location = new Point(3, 273);
             label4.Margin = new Padding(2, 0, 2, 0);
             label4.Name = "label4";
             label4.Size = new Size(127, 28);
@@ -148,8 +151,8 @@
             // txt_total
             // 
             txt_total.Enabled = false;
-            txt_total.Location = new Point(134, 714);
-            txt_total.Margin = new Padding(2, 2, 2, 2);
+            txt_total.Location = new Point(133, 273);
+            txt_total.Margin = new Padding(2);
             txt_total.Name = "txt_total";
             txt_total.ReadOnly = true;
             txt_total.Size = new Size(202, 27);
@@ -159,7 +162,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI Black", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label5.Location = new Point(3, 670);
+            label5.Location = new Point(2, 156);
             label5.Margin = new Padding(2, 0, 2, 0);
             label5.Name = "label5";
             label5.Size = new Size(154, 23);
@@ -168,16 +171,38 @@
             // 
             // txt_customer_name
             // 
-            txt_customer_name.Location = new Point(162, 674);
+            txt_customer_name.Location = new Point(161, 156);
             txt_customer_name.Name = "txt_customer_name";
             txt_customer_name.Size = new Size(174, 27);
             txt_customer_name.TabIndex = 17;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI Black", 10.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label6.Location = new Point(3, 215);
+            label6.Margin = new Padding(2, 0, 2, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(146, 23);
+            label6.TabIndex = 18;
+            label6.Text = " Payment Type :";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "CreditCardPayment CashPayment" });
+            comboBox1.Location = new Point(161, 210);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(174, 28);
+            comboBox1.TabIndex = 19;
             // 
             // UC_Cart
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.NavajoWhite;
+            Controls.Add(comboBox1);
+            Controls.Add(label6);
             Controls.Add(txt_customer_name);
             Controls.Add(label5);
             Controls.Add(txt_total);
@@ -211,5 +236,7 @@
         private TextBox txt_total;
         private Label label5;
         private TextBox txt_customer_name;
+        private Label label6;
+        private ComboBox comboBox1;
     }
 }

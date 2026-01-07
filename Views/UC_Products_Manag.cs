@@ -13,25 +13,25 @@ using System.Windows.Forms;
 
 namespace Adavanced_programming_project.Views
 {
-    public partial class UC_Management_Pro : UserControl
+    public partial class UC_Products_Manag : UserControl
     {
         private readonly CategoryService _categoryService;
         private readonly ProductService _productService;
-        public UC_Management_Pro()
+        public UC_Products_Manag()
         {
             InitializeComponent();
             _categoryService = ServiceFactory.GetCategoryService();
             _productService = ServiceFactory.GetProductService();
             LoadCategoriesCombo();
-            comboBox_categories.SelectedIndexChanged += comboBox_categories_SelectedIndexChanged;
+            cmb_categories.SelectedIndexChanged += comboBox_categories_SelectedIndexChanged;
         }
         private void LoadCategoriesCombo()
         {
             var categories = _categoryService.GetAll();
-            comboBox_categories.DataSource = categories;
-            comboBox_categories.DisplayMember = "Name";
-            comboBox_categories.ValueMember = "Id";
-            comboBox_categories.SelectedIndex = -1;
+            cmb_categories.DataSource = categories;
+            cmb_categories.DisplayMember = "Name";
+            cmb_categories.ValueMember = "Id";
+            cmb_categories.SelectedIndex = -1;
         }
 
         private void LoadProductsByCategory(Guid categoryId)
@@ -48,7 +48,7 @@ namespace Adavanced_programming_project.Views
 
         private void comboBox_categories_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (comboBox_categories.SelectedItem is Category selectedCategory)
+            if (cmb_categories.SelectedItem is Category selectedCategory)
             {
                 LoadProductsByCategory(selectedCategory.Id);
             }
@@ -59,11 +59,11 @@ namespace Adavanced_programming_project.Views
             if (dataGridView1.CurrentRow?.DataBoundItem is Product selectedProduct)
             {
                 txt_product_name.Text = selectedProduct.Name;
-                textBox1.Text = selectedProduct.Quantity.ToString();
-                textBox2.Text = selectedProduct.PurchasePrice.ToString("C");
+                txt_quantity.Text = selectedProduct.Quantity.ToString();
+                txt_purchase_price.Text = selectedProduct.PurchasePrice.ToString("C");
                 txt_sale_price.Text = selectedProduct.SalePrice.ToString("C");
-                textBox3.Text = selectedProduct.Description;
-                comboBox_categories.SelectedValue = selectedProduct.CategoryId;
+                txt_desc.Text = selectedProduct.Description;
+                cmb_categories.SelectedValue = selectedProduct.CategoryId;
             }
         }
 
@@ -72,32 +72,32 @@ namespace Adavanced_programming_project.Views
             try
             {
                 if (string.IsNullOrWhiteSpace(txt_product_name.Text) ||
-                    string.IsNullOrWhiteSpace(textBox1.Text) ||
-                    string.IsNullOrWhiteSpace(textBox2.Text) ||
+                    string.IsNullOrWhiteSpace(txt_quantity.Text) ||
+                    string.IsNullOrWhiteSpace(txt_purchase_price.Text) ||
                     string.IsNullOrWhiteSpace(txt_sale_price.Text) ||
-                    string.IsNullOrWhiteSpace(textBox3.Text) ||
-                    comboBox_categories.SelectedItem == null)
+                    string.IsNullOrWhiteSpace(txt_desc.Text) ||
+                    cmb_categories.SelectedItem == null)
                 {
                     MessageBox.Show("Please fill in all product details.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 string name = txt_product_name.Text.Trim();
-                int quantity = int.Parse(textBox1.Text.Trim());
-                decimal purchasePrice = decimal.Parse(textBox2.Text.Trim());
+                int quantity = int.Parse(txt_quantity.Text.Trim());
+                decimal purchasePrice = decimal.Parse(txt_purchase_price.Text.Trim());
                 decimal salePrice = decimal.Parse(txt_sale_price.Text.Trim());
-                string description = textBox3.Text.Trim();
-                Guid categoryId = ((Category)comboBox_categories.SelectedItem).Id;
+                string description = txt_desc.Text.Trim();
+                Guid categoryId = ((Category)cmb_categories.SelectedItem).Id;
 
                 _productService.AddProduct(name, purchasePrice, salePrice, description, quantity, categoryId);
 
                 LoadProductsByCategory(categoryId);
 
                 txt_product_name.Clear();
-                textBox1.Clear();
-                textBox2.Clear();
+                txt_quantity.Clear();
+                txt_purchase_price.Clear();
                 txt_sale_price.Clear();
-                textBox3.Clear();
+                txt_desc.Clear();
                 MessageBox.Show("Product added successfully!");
             }
             catch (ProductAlreadyExistsException ex)
@@ -129,21 +129,21 @@ namespace Adavanced_programming_project.Views
             var selectedProduct = (Product)dataGridView1.CurrentRow.DataBoundItem;
 
             if (string.IsNullOrWhiteSpace(txt_product_name.Text) ||
-                string.IsNullOrWhiteSpace(textBox1.Text) ||
-                string.IsNullOrWhiteSpace(textBox2.Text) ||
+                string.IsNullOrWhiteSpace(txt_quantity.Text) ||
+                string.IsNullOrWhiteSpace(txt_purchase_price.Text) ||
                 string.IsNullOrWhiteSpace(txt_sale_price.Text) ||
-                string.IsNullOrWhiteSpace(textBox3.Text))
+                string.IsNullOrWhiteSpace(txt_desc.Text))
             {
                 MessageBox.Show("Please fill in all product details.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (!int.TryParse(textBox1.Text, out int quantity) || quantity < 0)
+            if (!int.TryParse(txt_quantity.Text, out int quantity) || quantity < 0)
             {
                 MessageBox.Show("Invalid quantity.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (!decimal.TryParse(textBox2.Text, out decimal purchasePrice) || purchasePrice < 0)
+            if (!decimal.TryParse(txt_purchase_price.Text, out decimal purchasePrice) || purchasePrice < 0)
             {
                 MessageBox.Show("Invalid purchase price.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -155,7 +155,7 @@ namespace Adavanced_programming_project.Views
                 return;
             }
 
-            if (!(comboBox_categories.SelectedItem is Category selectedCategory))
+            if (!(cmb_categories.SelectedItem is Category selectedCategory))
             {
                 MessageBox.Show("Please select a category.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -167,7 +167,7 @@ namespace Adavanced_programming_project.Views
                     txt_product_name.Text.Trim(),
                     purchasePrice,
                     salePrice,
-                    textBox3.Text.Trim(),
+                    txt_desc.Text.Trim(),
                     quantity,
                     selectedCategory.Id
                 );
@@ -233,11 +233,11 @@ namespace Adavanced_programming_project.Views
             if (dataGridView1.CurrentRow?.DataBoundItem is Product selectedProduct)
             {
                 txt_product_name.Text = selectedProduct.Name;
-                textBox1.Text = selectedProduct.Quantity.ToString();
-                textBox2.Text = selectedProduct.PurchasePrice.ToString();
+                txt_quantity.Text = selectedProduct.Quantity.ToString();
+                txt_purchase_price.Text = selectedProduct.PurchasePrice.ToString();
                 txt_sale_price.Text = selectedProduct.SalePrice.ToString();
-                textBox3.Text = selectedProduct.Description;
-                comboBox_categories.SelectedValue = selectedProduct.CategoryId;
+                txt_desc.Text = selectedProduct.Description;
+                cmb_categories.SelectedValue = selectedProduct.CategoryId;
             }
         }
     }

@@ -1,5 +1,6 @@
 ﻿using Adavanced_programming_project.Factories;
 using Adavanced_programming_project.Models;
+using Adavanced_programming_project.Models.@enum;
 using Adavanced_programming_project.Services;
 using System;
 using System.Collections.Generic;
@@ -76,6 +77,44 @@ namespace Adavanced_programming_project.Views
             {
                 _orderService.DecreaseProduct(item.ProductId);
                 RefreshOrder();
+            }
+
+        }
+
+        private void btn_buying_Click(object sender, EventArgs e)
+        {
+            var order = _orderService.GetCurrentOrder();
+
+            if (order.Items.Count == 0)
+            {
+                MessageBox.Show("Your cart is empty!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            try
+            {
+                //ناخد طريقة الدفع التي اختارها
+                PaymentType selectedPayment = PaymentType.Cash;
+
+                //لانشاء الفاتورة 
+                var checkoutService = ServiceFactory.GetCheckoutService();
+                var invoice = checkoutService.Checkout(order, selectedPayment);
+
+                //فتح واجهة الفاتورة و تمرير البيانات 
+                var invoiceForm = new Form();
+                var ucInvoice = new UC_Invoice(invoice.Id, selectedPayment.ToString())
+                {
+                    Dock = DockStyle.Fill
+                };
+                invoiceForm.Controls.Add(ucInvoice);
+                invoiceForm.ShowDialog();
+
+                _orderService.ClearOrder();
+                RefreshOrder();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }

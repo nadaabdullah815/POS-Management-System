@@ -17,6 +17,7 @@ namespace Adavanced_programming_project.Models
         public decimal TotalPrice => Items.Sum(i => i.TotalPrice);
 
 
+
         public Invoice (Guid orderId, string customerName)
         {
             Id = orderId;

@@ -32,7 +32,7 @@ namespace Adavanced_programming_project.Views
 
         private void btn_managemen_pro_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_Management_Pro());
+            LoadUserControl(new UC_Products_Manag());
         }
 
         private void btn_monthly_reports_Click(object sender, EventArgs e)
