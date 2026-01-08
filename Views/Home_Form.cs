@@ -48,11 +48,18 @@ namespace Adavanced_programming_project.Views
         {
             LoadUserControl(new UC_Product());
         }
-       
+
 
         private void btn_Cart_Click_1(object sender, EventArgs e)
         {
             LoadUserControl(new UC_Cart());
+        }
+
+        private void btn_control_Click(object sender, EventArgs e)
+        {
+            Control_Form frm = new Control_Form();
+            frm.Show();
+            
         }
 
 

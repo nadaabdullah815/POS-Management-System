@@ -14,7 +14,7 @@ namespace Adavanced_programming_project.Models
         public Guid Id { get; set; }
         public string UserName { get; set; }
         public string HashPassword { get; set; }
-        public UserRole Role { get; private set; }
+        public UserRole Role { get; set; }
         public User() { }
         public User(string userName, string password, UserRole role)
         {

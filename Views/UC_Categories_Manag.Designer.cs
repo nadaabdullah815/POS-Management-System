@@ -162,14 +162,14 @@
             dgv_categories.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgv_categories.BackgroundColor = SystemColors.Control;
             dgv_categories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv_categories.Location = new Point(450, 191);
+            dgv_categories.Location = new Point(361, 127);
             dgv_categories.Margin = new Padding(4);
             dgv_categories.MultiSelect = false;
             dgv_categories.Name = "dgv_categories";
             dgv_categories.ReadOnly = true;
             dgv_categories.RowHeadersWidth = 51;
             dgv_categories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv_categories.Size = new Size(1072, 770);
+            dgv_categories.Size = new Size(1161, 834);
             dgv_categories.TabIndex = 4;
             // 
             // label1

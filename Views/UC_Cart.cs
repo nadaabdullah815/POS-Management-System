@@ -27,6 +27,7 @@ namespace Adavanced_programming_project.Views
         {
             dgv_order.DataSource = null;
             dgv_order.DataSource = _orderService.GetCurrentOrder().Items;
+            dgv_order.Columns["ProductId"].Visible = false;
             txt_total.Text = _orderService.GetCurrentOrder().TotalPrice.ToString("C");
         }
 
@@ -81,42 +82,16 @@ namespace Adavanced_programming_project.Views
 
         }
 
-        private void btn_buying_Click(object sender, EventArgs e)
+        private void btn_remove_Click(object sender, EventArgs e)
         {
-            var order = _orderService.GetCurrentOrder();
-
-            if (order.Items.Count == 0)
+            if (dgv_order.CurrentRow == null)
             {
-                MessageBox.Show("Your cart is empty!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Select a product first");
                 return;
             }
-            try
-            {
-                //ناخد طريقة الدفع التي اختارها
-                PaymentType selectedPayment = PaymentType.Cash;
-
-                //لانشاء الفاتورة 
-                var checkoutService = ServiceFactory.GetCheckoutService();
-                var invoice = checkoutService.Checkout(order, selectedPayment);
-
-                //فتح واجهة الفاتورة و تمرير البيانات 
-                var invoiceForm = new Form();
-                var ucInvoice = new UC_Invoice(invoice.Id, selectedPayment.ToString())
-                {
-                    Dock = DockStyle.Fill
-                };
-                invoiceForm.Controls.Add(ucInvoice);
-                invoiceForm.ShowDialog();
-
-                _orderService.ClearOrder();
-                RefreshOrder();
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-
+            var item = (OrderItem)dgv_order.CurrentRow.DataBoundItem;
+            _orderService.RemoveProduct(item.ProductId);
+            RefreshOrder();
         }
     }
 }

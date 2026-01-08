@@ -16,6 +16,10 @@ namespace Adavanced_programming_project.Views
         {
             InitializeComponent();
         }
+
+       
+
+
         public void LoadUserControl(UserControl uc)
         {
             panel_main2.Controls.Clear();

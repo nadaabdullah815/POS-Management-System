@@ -14,21 +14,20 @@ using System.Windows.Forms;
 
 namespace Adavanced_programming_project.Views
 {
-    public partial class UC_Invoice : UserControl
+    public partial class Invoice_Form : Form
     {
         private readonly InvoiceService _invoiceService;
         private readonly Guid _invoiceId;
-        private readonly string _paymentType;
+        private readonly string? _paymentType;
 
-        public UC_Invoice(Guid invoiceId, string paymentType)
+        public Invoice_Form(Guid invoiceId, PaymentType paymentType)
         {
             InitializeComponent();
             _invoiceService = ServiceFactory.GetInvoiceService();
             _invoiceId = invoiceId;
-            _paymentType = paymentType;
+            _paymentType = paymentType.ToString();
 
         }
-
         private void LoadInvoice()
         {
             try

@@ -11,6 +11,7 @@ namespace Adavanced_programming_project.Models
         public Guid Id { get; private set; }
         public string CustomerName { get; set; }
         public List<OrderItem> Items { get; set; }
+
         public decimal TotalPrice
         {
             get
@@ -21,10 +22,6 @@ namespace Adavanced_programming_project.Models
                     total += item.TotalPrice;
                 }
                 return total;
-            }
-            set
-            {
-                TotalPrice = value;
             }
         }
         public DateTime CreatedAt { get; private set; }

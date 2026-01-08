@@ -42,6 +42,10 @@ namespace Adavanced_programming_project.Views
                 .ToList();
 
             dgv_products.DataSource = products;
+            dgv_products.Columns["Id"].Visible = false;
+            dgv_products.Columns["PurchasePrice"].Visible = false;
+            dgv_products.Columns["CategoryId"].Visible = false;
+            dgv_products.Columns["SalePrice"].HeaderText = "Price";
         }
 
         private Guid? _selectedCategoryId;
@@ -68,6 +72,7 @@ namespace Adavanced_programming_project.Views
                 return;
             }
             var selectedProduct = (Product)dgv_products.CurrentRow.DataBoundItem;
+
             try
             {
                 _orderService.AddProduct(selectedProduct.Id, quantity);
@@ -75,6 +80,8 @@ namespace Adavanced_programming_project.Views
                 {
                     LoadProductsByCategory(_selectedCategoryId.Value);
                 }
+                MessageBox.Show("Added successfully");
+                txt_qty.Clear();
             }
             catch (Exception ex) 
             {

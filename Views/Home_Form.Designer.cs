@@ -30,7 +30,6 @@
         {
             panel1 = new Panel();
             label1 = new Label();
-            btn_back = new Button();
             btn_control = new Button();
             btn_Cart = new Button();
             btn_products = new Button();
@@ -45,7 +44,6 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = SystemColors.ActiveCaptionText;
             panel1.Controls.Add(label1);
-            panel1.Controls.Add(btn_back);
             panel1.Controls.Add(btn_control);
             panel1.Controls.Add(btn_Cart);
             panel1.Controls.Add(btn_products);
@@ -66,17 +64,6 @@
             label1.TabIndex = 6;
             label1.Text = "M a n a g e r W e a r h o u s e";
             // 
-            // btn_back
-            // 
-            btn_back.BackColor = SystemColors.ActiveBorder;
-            btn_back.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_back.Location = new Point(0, 400);
-            btn_back.Name = "btn_back";
-            btn_back.Size = new Size(372, 67);
-            btn_back.TabIndex = 4;
-            btn_back.Text = "Back";
-            btn_back.UseVisualStyleBackColor = false;
-            // 
             // btn_control
             // 
             btn_control.BackColor = SystemColors.ActiveBorder;
@@ -87,6 +74,7 @@
             btn_control.TabIndex = 3;
             btn_control.Text = "Control Panel";
             btn_control.UseVisualStyleBackColor = false;
+            btn_control.Click += btn_control_Click;
             // 
             // btn_Cart
             // 
@@ -152,7 +140,6 @@
         private Button btn_Cart;
         private Button btn_products;
         private PictureBox pictureBox1;
-        private Button btn_back;
         private Button btn_control;
         private Panel panel_main;
         private Label label1;

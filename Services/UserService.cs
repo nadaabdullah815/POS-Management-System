@@ -45,6 +45,11 @@ namespace Adavanced_programming_project.Services
         }
         public void AddCashier(string username, string password)
         {
+            if (string.IsNullOrWhiteSpace(username))
+                throw new Exception("Username is required");
+
+            ValidationHelper.ValidatePassword(password);
+
             if (_userRepo.GetAll().Any(u => u.UserName == username))
             {
                 throw new Exception("User Already Exists");
@@ -64,12 +69,21 @@ namespace Adavanced_programming_project.Services
             {
                 throw new Exception("User not found");
             }
+            if (user.Role == UserRole.Manager)
+            {
+                throw new Exception("Manager cannot be updated");
+            }
             if (users.Any(u => u.Id != id && u.UserName == newUsername))
             {
                 throw new Exception("Username already exists");
             }
             user.UserName = newUsername;
-            user.SetPassword(newPassword);
+            // if
+            if (!string.IsNullOrWhiteSpace(newPassword))
+            {
+                ValidationHelper.ValidatePassword(newPassword);
+                user.SetPassword(newPassword);
+            }
 
             _userRepo.Update(user);
         }

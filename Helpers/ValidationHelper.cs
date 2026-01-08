@@ -11,6 +11,7 @@ namespace Adavanced_programming_project.Helpers
     internal class ValidationHelper
     {
         private static readonly Regex nameRegex = new(@"^[^0-9]\w*$");
+        private static readonly Regex passwordRegex = new(@"^(?=.*\d).{8,}$");
         public static void ValidateCategoryName(string name)
         {
             if (string.IsNullOrWhiteSpace(name) || !nameRegex.IsMatch(name))
@@ -25,6 +26,11 @@ namespace Adavanced_programming_project.Helpers
         {
             if (price <= 0)
                 throw new InvalidProductPriceException();
+        }
+        public static void ValidatePassword(string password)
+        {
+            if (string.IsNullOrWhiteSpace(password) || !passwordRegex.IsMatch(password))
+                throw new InvalidPasswordException();
         }
     }
 }

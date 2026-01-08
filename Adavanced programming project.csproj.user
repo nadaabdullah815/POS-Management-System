@@ -10,6 +10,9 @@
     <Compile Update="Views\Home_Form.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Views\Invoice_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Views\Login_Form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -20,9 +23,6 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Views\UC_Categories_Manag.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Views\UC_Invoice.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Views\UC_Products_Manag.cs">
